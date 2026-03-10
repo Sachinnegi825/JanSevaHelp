@@ -52,6 +52,7 @@ export default function Header() {
             <button
               onClick={() => setIsOpen(!isOpen)}
               className="text-slate-900 p-2 focus:outline-none"
+              aria-label={isOpen ? "Close menu" : "Open menu"}
             >
               {isOpen ? (
                 <X className="h-7 w-7" />

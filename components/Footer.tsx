@@ -24,7 +24,7 @@ export default function Footer() {
               Your trusted portal to discover government schemes, read
               step-by-step guides, and learn how to apply with confidence.
             </p>
-            <div className="flex items-center gap-2 text-sm text-slate-500">
+            <div className="flex items-center gap-2 text-sm text-slate-400">
               <span className="flex h-2 w-2 rounded-full bg-emerald-500"></span>
               Systems operational • Updated 2026
             </div>
@@ -108,10 +108,10 @@ export default function Footer() {
         </div>
 
         <div className="pt-8 border-t border-slate-800/50 flex flex-col md:flex-row items-center justify-between gap-4">
-          <p className="text-sm text-slate-500 font-medium">
+          <p className="text-sm text-slate-400 font-medium">
             © {currentYear} JanSevaHelp. All rights reserved.
           </p>
-          <p className="text-sm text-slate-600 font-medium">
+          <p className="text-sm text-slate-400 font-medium">
             Not affiliated with the Government of India.
           </p>
         </div>

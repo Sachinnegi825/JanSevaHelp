@@ -15,10 +15,9 @@ export default async function LatestSlider() {
             href={`/services/${item.slug}`}
             className="flex items-center gap-3 font-bold hover:text-white transition-colors"
           >
-            <span className="bg-slate-700 text-white px-2 py-0.5 rounded text-[10px] font-black uppercase">
-              NEW
-            </span>
-            {item.name}
+            <span className="bg-indigo-600 text-white px-2 py-0.5 rounded text-[10px] font-black uppercase">
+               NEW
+             </span>            {item.name}
           </Link>
         ))}
       </div>

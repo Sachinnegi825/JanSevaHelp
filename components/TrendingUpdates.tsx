@@ -54,7 +54,7 @@ export default async function TrendingUpdates() {
                       <span className="font-bold text-slate-700 group-hover:text-indigo-700 leading-snug">
                         {item.name} Online Form 2026
                         {i < 3 && (
-                          <span className="ml-2 inline-flex items-center px-1.5 py-0.5 rounded text-[10px] font-black bg-red-100 text-red-600 animate-pulse uppercase tracking-wider">
+                          <span className="ml-2 inline-flex items-center px-1.5 py-0.5 rounded text-[10px] font-black bg-red-600 text-white animate-pulse uppercase tracking-wider">
                             New
                           </span>
                         )}
@@ -69,7 +69,7 @@ export default async function TrendingUpdates() {
             <div className="p-4 bg-slate-50 border-t border-slate-100">
               <Link
                 href="/schemes?type=scheme"
-                className="block w-full text-center font-bold text-indigo-600 hover:text-indigo-800 transition-colors"
+                className="block w-full text-center font-bold text-indigo-700 hover:text-indigo-900 transition-colors"
               >
                 View All Schemes →
               </Link>
@@ -101,11 +101,11 @@ export default async function TrendingUpdates() {
                       href={`/services/${item.slug}`}
                       className="flex items-start gap-2 p-3 sm:p-4"
                     >
-                      <ChevronRight className="h-5 w-5 text-emerald-400 shrink-0 mt-0.5 group-hover:text-emerald-600 transition-colors" />
+                      <ChevronRight className="h-5 w-5 text-emerald-500 shrink-0 mt-0.5 group-hover:text-emerald-700 transition-colors" />
                       <span className="font-bold text-slate-700 group-hover:text-emerald-700 leading-snug">
                         {item.name} Registration / Update
                         {i < 2 && (
-                          <span className="ml-2 inline-flex items-center px-1.5 py-0.5 rounded text-[10px] font-black bg-red-100 text-red-600 animate-pulse uppercase tracking-wider">
+                          <span className="ml-2 inline-flex items-center px-1.5 py-0.5 rounded text-[10px] font-black bg-red-600 text-white animate-pulse uppercase tracking-wider">
                             Hot
                           </span>
                         )}
@@ -120,7 +120,7 @@ export default async function TrendingUpdates() {
             <div className="p-4 bg-slate-50 border-t border-slate-100">
               <Link
                 href="/services?type=service"
-                className="block w-full text-center font-bold text-emerald-600 hover:text-emerald-800 transition-colors"
+                className="block w-full text-center font-bold text-emerald-700 hover:text-emerald-900 transition-colors"
               >
                 View All Services →
               </Link>
