@@ -28,7 +28,7 @@ export default function HeroSection() {
           <Link href="/schemes">
             <Button
               size="lg"
-              className="h-16 px-10 rounded-2xl bg-indigo-600 hover:bg-indigo-700 text-lg font-black shadow-xl shadow-indigo-600/20"
+              className="h-16 cursor-pointer px-10 rounded-2xl bg-indigo-600 hover:bg-indigo-700 text-lg font-black shadow-xl shadow-indigo-600/20"
             >
               Browse All Schemes <ArrowRight className="ml-2" />
             </Button>

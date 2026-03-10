@@ -6,8 +6,8 @@ import { Menu, X, ShieldCheck } from "lucide-react";
 
 const navItems = [
   { name: "Home", href: "/" },
-  { name: "Schemes", href: "/schemes?type=scheme" },
-  { name: "Services", href: "/schemes?type=service" },
+  { name: "Schemes", href: "/schemes" },
+  { name: "Services", href: "/services" },
   { name: "About", href: "/about" },
 ];
 
