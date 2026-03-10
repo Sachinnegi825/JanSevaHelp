@@ -7,6 +7,6 @@ export default function robots(): MetadataRoute.Robots {
       allow: '/',
       disallow: ['/admin/', '/api/'], // Protect your admin routes from Google
     },
-    sitemap: 'https://jansevahelp.com/sitemap.xml',
+    sitemap: 'https://www.jansevahelp.com/sitemap.xml',
   };
 }

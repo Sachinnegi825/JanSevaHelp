@@ -2,7 +2,7 @@ import { MetadataRoute } from 'next';
 import { getAllServices } from '@/app/actions/serviceActions';
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  const baseUrl = 'https://jansevahelp.com'; // Change to your actual domain when deploying
+  const baseUrl = 'https://www.jansevahelp.com'; // Change to your actual domain when deploying
   
   // Fetch all live items from MongoDB
   const allItems = await getAllServices();
