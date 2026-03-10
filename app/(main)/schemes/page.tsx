@@ -1,0 +1,142 @@
+import { getFilteredServices } from "@/app/actions/serviceActions";
+import Link from "next/link";
+import { Metadata } from "next";
+import FormFilters from "@/components/forms/FormFilters";
+import { ArrowRight, MapPin, Inbox } from "lucide-react";
+
+export const metadata: Metadata = {
+  title: "All Government Schemes & Financial Benefits | JanSevaHelp",
+  description:
+    "Browse the complete directory of Indian government schemes, scholarships, and financial benefits updated for 2026.",
+};
+
+type Props = {
+  searchParams: Promise<{ [key: string]: string | undefined }>;
+};
+
+export default async function SchemesPage({ searchParams }: Props) {
+  const params = await searchParams;
+  const page = Number(params.page) || 1;
+
+  // FIXED: Forced `type: "scheme"` so it NEVER shows services/guides
+  const { data: services, totalPages } = await getFilteredServices({
+    search: params.q,
+    type: "scheme",
+    category: params.category,
+    state: params.state,
+    page: page,
+  });
+
+  return (
+    <div className="min-h-screen bg-slate-50 py-12">
+      <div className="container mx-auto px-4 max-w-7xl">
+        <div className="mb-10 text-center max-w-2xl mx-auto">
+          <h1 className="text-3xl md:text-4xl font-black text-slate-900 mb-3 tracking-tight">
+            Find Your <span className="text-indigo-600">Perfect Scheme</span>
+          </h1>
+          <p className="text-slate-500 font-medium md:text-lg">
+            Browse active government schemes, financial benefits, and
+            scholarships.
+          </p>
+        </div>
+
+        <div className="flex flex-col md:flex-row gap-8 items-start">
+          {/* SIDEBAR FILTERS (I added this back in case you accidentally removed it) */}
+          <aside className="w-full md:w-64 flex-shrink-0 md:sticky md:top-24">
+            <div className="bg-white p-6 rounded-3xl border border-slate-200 shadow-sm">
+              <FormFilters />
+            </div>
+          </aside>
+
+          {/* MAIN CONTENT */}
+          <div className="flex-1 w-full">
+            <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 items-stretch">
+              {services.length === 0 ? (
+                <div className="col-span-full py-20 text-center bg-white rounded-[2rem] border-2 border-dashed border-slate-200 px-6">
+                  <Inbox className="h-12 w-12 text-slate-300 mx-auto mb-4" />
+                  <h3 className="text-xl font-bold text-slate-900 mb-2">
+                    No schemes found
+                  </h3>
+                  <p className="text-slate-500 mb-6 max-w-xs mx-auto text-sm">
+                    Try adjusting your filters or searching for different
+                    keywords.
+                  </p>
+                  {/* FIXED: Clear filters redirects to /schemes */}
+                  <Link href="/schemes">
+                    <button className="bg-indigo-50 text-indigo-700 font-bold px-8 py-3 rounded-xl hover:bg-indigo-100 transition-colors">
+                      Clear All Filters
+                    </button>
+                  </Link>
+                </div>
+              ) : (
+                services.map((s: any) => (
+                  <article
+                    key={s._id}
+                    className="group relative bg-white rounded-[2rem] border border-slate-200 p-6 hover:shadow-[0_20px_50px_rgba(79,70,229,0.08)] transition-all duration-300 h-full flex flex-col"
+                  >
+                    <div className="flex flex-wrap gap-2 items-center mb-5">
+                      <span className="px-3 py-1 rounded-full text-[10px] font-black uppercase tracking-widest bg-indigo-50 text-indigo-700 border border-indigo-100">
+                        {s.type}
+                      </span>
+                      {s.category && (
+                        <span className="px-3 py-1 rounded-full text-[10px] font-black uppercase tracking-widest bg-emerald-50 text-emerald-700 border border-emerald-100">
+                          {s.category}
+                        </span>
+                      )}
+                    </div>
+
+                    <h3 className="text-xl font-bold text-slate-900 group-hover:text-indigo-600 transition-colors mb-3 leading-tight line-clamp-2">
+                      {s.name}
+                    </h3>
+
+                    <p className="text-slate-500 text-sm mb-6 flex-grow line-clamp-3 leading-relaxed">
+                      {s.summary}
+                    </p>
+
+                    <div className="pt-4 border-t border-slate-50 flex items-center justify-between mt-auto">
+                      <div className="flex items-center gap-1.5 text-xs font-bold text-slate-400 uppercase tracking-wider">
+                        <MapPin className="w-4 h-4 text-indigo-400" />
+                        {s.rules?.state || "All India"}
+                      </div>
+
+                      {/* FIXED: URL link points to /schemes/ */}
+                      <Link href={`/schemes/${s.slug}`}>
+                        <div className="h-12 w-12 rounded-xl bg-slate-50 text-slate-400 group-hover:bg-indigo-600 group-hover:text-white transition-all flex items-center justify-center shadow-sm">
+                          <ArrowRight className="w-5 h-5" />
+                        </div>
+                      </Link>
+                    </div>
+                  </article>
+                ))
+              )}
+            </div>
+
+            {/* PAGINATION */}
+            {totalPages > 1 && (
+              <div className="flex gap-2 justify-center mt-10">
+                {Array.from({ length: totalPages }, (_, i) => {
+                  const pageNum = i + 1;
+                  const urlParams = new URLSearchParams(params as any);
+                  urlParams.set("page", pageNum.toString());
+
+                  return (
+                    <Link
+                      key={pageNum}
+                      href={`/schemes?${urlParams.toString()}`}
+                    >
+                      <button
+                        className={`h-10 w-10 rounded-xl font-bold transition-colors ${page === pageNum ? "bg-indigo-600 text-white shadow-md" : "bg-white text-slate-600 border border-slate-200 hover:bg-slate-50"}`}
+                      >
+                        {pageNum}
+                      </button>
+                    </Link>
+                  );
+                })}
+              </div>
+            )}
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}

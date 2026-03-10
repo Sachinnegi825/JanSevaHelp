@@ -1,0 +1,50 @@
+import { MetadataRoute } from 'next';
+import { getAllServices } from '@/app/actions/serviceActions';
+
+export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
+  const baseUrl = 'https://jansevahelp.com'; // Change to your actual domain when deploying
+  
+  // Fetch all live items from MongoDB
+  const allItems = await getAllServices();
+
+  // Automatically sort URLs into /schemes or /services based on their database type
+  const dynamicUrls = allItems.map((item: any) => {
+    const folderPath = item.type === 'scheme' ? 'schemes' : 'services';
+    
+    return {
+      url: `${baseUrl}/${folderPath}/${item.slug}`,
+      lastModified: new Date(item.lastUpdated || Date.now()),
+      changeFrequency: 'weekly' as const,
+      priority: item.type === 'scheme' ? 0.9 : 0.8, // Slightly higher priority for financial schemes
+    };
+  });
+
+  // Add your main static routes
+  return[
+    {
+      url: baseUrl,
+      lastModified: new Date(),
+      changeFrequency: 'daily',
+      priority: 1.0,
+    },
+    {
+      url: `${baseUrl}/schemes`,
+      lastModified: new Date(),
+      changeFrequency: 'daily',
+      priority: 0.9,
+    },
+    {
+      url: `${baseUrl}/services`,
+      lastModified: new Date(),
+      changeFrequency: 'daily',
+      priority: 0.9,
+    },
+    {
+      url: `${baseUrl}/about`,
+      lastModified: new Date(),
+      changeFrequency: 'monthly',
+      priority: 0.5,
+    },
+    ...dynamicUrls,
+  ];
+}

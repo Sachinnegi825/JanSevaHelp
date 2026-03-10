@@ -1,0 +1,133 @@
+import Link from "next/link";
+import { getAllServices } from "@/app/actions/serviceActions";
+import { ChevronRight, Sparkles, Zap } from "lucide-react";
+
+export default async function TrendingUpdates() {
+  const allData = await getAllServices();
+
+  // Get top 10 for each category
+  const schemes = allData.filter((s: any) => s.type === "scheme").slice(0, 10);
+  const services = allData
+    .filter((s: any) => s.type === "service")
+    .slice(0, 10);
+
+  return (
+    <section className="py-16 bg-slate-50">
+      <div className="container mx-auto px-4 max-w-7xl">
+        <div className="mb-10 text-center">
+          <h2 className="text-3xl md:text-4xl font-black text-slate-900 tracking-tight mb-3">
+            Latest Updates <span className="text-indigo-600">2026</span>
+          </h2>
+          <p className="text-slate-500 font-medium text-lg">
+            Direct links to all major government portals and application forms.
+          </p>
+        </div>
+
+        {/* The "Sarkari" 2-Column Grid */}
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-8 items-start">
+          {/* BOX 1: SCHEMES & BENEFITS */}
+          <div className="bg-white rounded-2xl border border-indigo-100 shadow-lg overflow-hidden flex flex-col h-full">
+            {/* Box Header */}
+            <div className="bg-indigo-600 p-4 text-center">
+              <h3 className="text-xl font-black text-white flex items-center justify-center gap-2 tracking-wide uppercase">
+                <Sparkles className="h-5 w-5" /> Schemes & Benefits
+              </h3>
+            </div>
+
+            {/* High Density Link List */}
+            <ul className="flex-1 divide-y divide-slate-100">
+              {schemes.length === 0 ? (
+                <li className="p-6 text-center text-slate-400 font-medium">
+                  No schemes updated yet.
+                </li>
+              ) : (
+                schemes.map((item: any, i: number) => (
+                  <li
+                    key={item._id}
+                    className="group hover:bg-indigo-50 transition-colors"
+                  >
+                    <Link
+                      href={`/schemes/${item.slug}`}
+                      className="flex items-start gap-2 p-3 sm:p-4"
+                    >
+                      <ChevronRight className="h-5 w-5 text-indigo-400 shrink-0 mt-0.5 group-hover:text-indigo-600 transition-colors" />
+                      <span className="font-bold text-slate-700 group-hover:text-indigo-700 leading-snug">
+                        {item.name} Online Form 2026
+                        {i < 3 && (
+                          <span className="ml-2 inline-flex items-center px-1.5 py-0.5 rounded text-[10px] font-black bg-red-100 text-red-600 animate-pulse uppercase tracking-wider">
+                            New
+                          </span>
+                        )}
+                      </span>
+                    </Link>
+                  </li>
+                ))
+              )}
+            </ul>
+
+            {/* View All Button */}
+            <div className="p-4 bg-slate-50 border-t border-slate-100">
+              <Link
+                href="/schemes?type=scheme"
+                className="block w-full text-center font-bold text-indigo-600 hover:text-indigo-800 transition-colors"
+              >
+                View All Schemes →
+              </Link>
+            </div>
+          </div>
+
+          {/* BOX 2: PUBLIC SERVICES & FORMS */}
+          <div className="bg-white rounded-2xl border border-emerald-100 shadow-lg overflow-hidden flex flex-col h-full">
+            {/* Box Header */}
+            <div className="bg-emerald-600 p-4 text-center">
+              <h3 className="text-xl font-black text-white flex items-center justify-center gap-2 tracking-wide uppercase">
+                <Zap className="h-5 w-5" /> Public Services & Forms
+              </h3>
+            </div>
+
+            {/* High Density Link List */}
+            <ul className="flex-1 divide-y divide-slate-100">
+              {services.length === 0 ? (
+                <li className="p-6 text-center text-slate-400 font-medium">
+                  No services updated yet.
+                </li>
+              ) : (
+                services.map((item: any, i: number) => (
+                  <li
+                    key={item._id}
+                    className="group hover:bg-emerald-50 transition-colors"
+                  >
+                    <Link
+                      href={`/services/${item.slug}`}
+                      className="flex items-start gap-2 p-3 sm:p-4"
+                    >
+                      <ChevronRight className="h-5 w-5 text-emerald-400 shrink-0 mt-0.5 group-hover:text-emerald-600 transition-colors" />
+                      <span className="font-bold text-slate-700 group-hover:text-emerald-700 leading-snug">
+                        {item.name} Registration / Update
+                        {i < 2 && (
+                          <span className="ml-2 inline-flex items-center px-1.5 py-0.5 rounded text-[10px] font-black bg-red-100 text-red-600 animate-pulse uppercase tracking-wider">
+                            Hot
+                          </span>
+                        )}
+                      </span>
+                    </Link>
+                  </li>
+                ))
+              )}
+            </ul>
+
+            {/* View All Button */}
+            <div className="p-4 bg-slate-50 border-t border-slate-100">
+              <Link
+                href="/services?type=service"
+                className="block w-full text-center font-bold text-emerald-600 hover:text-emerald-800 transition-colors"
+              >
+                View All Services →
+              </Link>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
