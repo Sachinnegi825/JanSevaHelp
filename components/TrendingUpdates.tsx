@@ -1,12 +1,13 @@
 import Link from "next/link";
 import { getAllServices } from "@/app/actions/serviceActions";
 import { ChevronRight, Sparkles, Zap } from "lucide-react";
+import CategoryGrid from "./CategoryGrid";
 
 export default async function TrendingUpdates() {
   const allData = await getAllServices();
 
   // Get top 10 for each category
-  const schemes = allData.filter((s: any) => s.type === "scheme").slice(0, 10);
+  const schemes = allData.filter((s: any) => s.type === "scheme").slice(0, 12);
   const services = allData
     .filter((s: any) => s.type === "service")
     .slice(0, 10);
@@ -128,6 +129,7 @@ export default async function TrendingUpdates() {
           </div>
         </div>
       </div>
+      <CategoryGrid />
     </section>
   );
 }

@@ -6,6 +6,7 @@ import FaqSection from "@/components/FaqSection";
 import LatestSlider from "@/components/home/LatestSlider";
 import Testimonials from "@/components/Testimonials";
 import FeaturesGrid from "@/components/home/FeaturesGrid";
+import CategoryGrid from "@/components/CategoryGrid";
 
 // TOP-NOTCH SEO METADATA
 export const metadata: Metadata = {

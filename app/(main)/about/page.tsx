@@ -1,6 +1,5 @@
 import { Metadata } from "next";
-import Image from "next/image";
-import { Target, Heart, ShieldCheck, Zap } from "lucide-react";
+import { Target, Heart, ShieldCheck, Zap, Globe, Banknote } from "lucide-react";
 
 export const metadata: Metadata = {
   title: "About Us - Our Mission & Vision",
@@ -12,7 +11,7 @@ export default function AboutPage() {
   return (
     <div className="min-h-screen bg-slate-50 py-12 md:py-20">
       <div className="container mx-auto px-4 max-w-6xl">
-        {/* Header */}
+        {/* 1. Header */}
         <div className="text-center max-w-3xl mx-auto mb-16">
           <h1 className="text-4xl md:text-5xl font-black text-slate-900 mb-6 tracking-tight">
             Empowering Citizens with{" "}
@@ -25,17 +24,17 @@ export default function AboutPage() {
           </p>
         </div>
 
-        {/* Impactful Hero Image */}
-        <div className="w-full h-64 md:h-[400px] rounded-[2rem] overflow-hidden mb-20 shadow-2xl relative">
+        {/* 2. Impactful Hero Image (RESTORED) */}
+        <div className="w-full h-full rounded-[2rem] overflow-hidden mb-20 shadow-2xl relative">
           <img
-            src="https://images.unsplash.com/photo-1532372576444-ea6887713f01?auto=format&fit=crop&w=1600&q=80"
+            src="/opengraph-image.png"
             alt="Indian citizens working together"
-            className="w-full h-full object-cover"
+            className="w-full h-full object-fill"
           />
           <div className="absolute inset-0 bg-indigo-900/20 mix-blend-multiply"></div>
         </div>
 
-        {/* Why We Did It */}
+        {/* 3. Why We Did It (RESTORED) */}
         <div className="grid md:grid-cols-2 gap-12 items-center mb-20">
           <div>
             <h2 className="text-3xl font-black text-slate-900 mb-6">
@@ -80,7 +79,32 @@ export default function AboutPage() {
           </div>
         </div>
 
-        {/* How It Works */}
+        {/* 4. NEW: The Impact Stats (Added in Middle) */}
+        <div className="grid md:grid-cols-3 gap-8 mb-20">
+          <div className="p-8 bg-white rounded-3xl border border-slate-200 shadow-sm text-center">
+            <Banknote className="w-12 h-12 text-indigo-600 mx-auto mb-4" />
+            <h3 className="text-2xl font-black text-slate-900">₹1.84L Cr</h3>
+            <p className="text-slate-500 mt-2">
+              Unclaimed assets across India waiting for owners.
+            </p>
+          </div>
+          <div className="p-8 bg-white rounded-3xl border border-slate-200 shadow-sm text-center">
+            <Globe className="w-12 h-12 text-indigo-600 mx-auto mb-4" />
+            <h3 className="text-2xl font-black text-slate-900">122+</h3>
+            <p className="text-slate-500 mt-2">
+              Languages spoken in India; we aim to reach everyone.
+            </p>
+          </div>
+          <div className="p-8 bg-white rounded-3xl border border-slate-200 shadow-sm text-center">
+            <ShieldCheck className="w-12 h-12 text-indigo-600 mx-auto mb-4" />
+            <h3 className="text-2xl font-black text-slate-900">500+</h3>
+            <p className="text-slate-500 mt-2">
+              Government schemes simplified for easy access.
+            </p>
+          </div>
+        </div>
+
+        {/* 5. How It Works (RESTORED) */}
         <div className="bg-slate-900 rounded-[3rem] p-10 md:p-16 text-white text-center">
           <h2 className="text-3xl font-black mb-10">
             How We Keep Things Simple

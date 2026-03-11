@@ -2,77 +2,62 @@ import { Metadata } from "next";
 import { AlertTriangle } from "lucide-react";
 
 export const metadata: Metadata = {
-  title: "Disclaimer",
+  title: "Disclaimer | JanSevaHelp",
   description:
-    "Official disclaimer for JanSevaHelp. We are an independent informational portal, not affiliated with the Government of India.",
+    "Read our official disclaimer regarding information accuracy and our independent status from the Government of India.",
 };
 
 export default function DisclaimerPage() {
   return (
-    <div className="min-h-screen bg-slate-50 py-16">
-      <div className="container mx-auto px-4 max-w-4xl">
-        <div className="bg-white p-8 md:p-12 rounded-[2rem] border border-slate-200 shadow-sm prose prose-lg max-w-none text-slate-700">
-          <div className="flex items-center gap-4 mb-8 pb-8 border-b border-slate-100">
-            <div className="p-4 bg-amber-100 text-amber-600 rounded-2xl">
-              <AlertTriangle className="w-8 h-8" />
-            </div>
-            <div>
-              <h1 className="text-3xl font-black text-slate-900 m-0">
-                Disclaimer
-              </h1>
-              <p className="text-slate-500 m-0 mt-1">
-                Last updated: March 10, 2026
-              </p>
-            </div>
+    <div className="min-h-screen bg-slate-50 py-16 px-4">
+      <div className="container mx-auto max-w-4xl">
+        {/* Mission Card */}
+        <div className="mb-12 p-8 md:p-10 bg-slate-900 text-white rounded-[2rem] border border-slate-800 shadow-xl text-center">
+          <p className="text-indigo-400 font-black text-xs uppercase tracking-[0.2em] mb-3">
+            Our Mission
+          </p>
+          <h2 className="text-xl md:text-2xl font-bold">
+            Helping every Indian claim their rightful benefits through simple,
+            transparent information.
+          </h2>
+        </div>
+
+        <div className="bg-white p-10 md:p-12 rounded-[2.5rem] border border-slate-200 shadow-sm prose prose-slate max-w-none text-slate-700">
+          <h1 className="text-4xl font-black text-slate-900 mb-8">
+            Disclaimer
+          </h1>
+
+          <div className="flex items-center gap-4 mb-8 p-6 bg-amber-50 border border-amber-100 rounded-2xl">
+            <AlertTriangle className="w-10 h-10 text-amber-600 flex-shrink-0" />
+            <p className="m-0 font-medium text-amber-900">
+              JanSevaHelp.com is an independent informational portal. We are NOT
+              affiliated with the Government of India.
+            </p>
           </div>
 
-          <h2 className="text-2xl font-bold text-slate-900">
-            1. Not a Government Website
-          </h2>
+          <h3 className="font-bold text-slate-900">
+            1. Informational Purposes Only
+          </h3>
           <p>
-            <strong>
-              JanSevaHelp.com is a privately owned and operated informational
-              portal.
-            </strong>{" "}
-            We are <strong>NOT</strong> associated, affiliated, endorsed, or
-            officially connected with the Government of India, any State
-            Government, or any government ministry, department, or agency.
+            All information provided on this website is for general educational
+            and informational purposes. We aggregate data from various public
+            official websites to make it easier for citizens to understand
+            government schemes.
           </p>
 
-          <h2 className="text-2xl font-bold text-slate-900">
-            2. Informational Purposes Only
-          </h2>
+          <h3 className="font-bold text-slate-900">2. Verification of Data</h3>
           <p>
-            All information provided on this website regarding government
-            schemes, scholarships, services, and application procedures is for
-            general educational and informational purposes only. We aggregate
-            data from various public official websites (like india.gov.in) to
-            make it easier for citizens to understand.
-          </p>
-
-          <h2 className="text-2xl font-bold text-slate-900">
-            3. Verification of Data
-          </h2>
-          <p>
-            While we strive to keep the information up-to-date and accurate,
-            government rules, deadlines, and eligibility criteria change
+            Government rules, deadlines, and eligibility criteria change
             frequently. We make no warranties regarding the absolute accuracy of
-            the data.{" "}
-            <strong>
-              You must always verify the information on the respective official
-              government portals before applying or making financial decisions.
-            </strong>
+            the data. You must verify information on official government portals
+            before applying or making financial decisions.
           </p>
 
-          <h2 className="text-2xl font-bold text-slate-900">
-            4. Third-Party Links
-          </h2>
+          <h3 className="font-bold text-slate-900">3. Third-Party Links</h3>
           <p>
             Our website contains links to external, official government
-            websites. We have no control over the nature, content, or
-            availability of those sites. The inclusion of any links does not
-            necessarily imply a recommendation or endorse the views expressed
-            within them.
+            websites. We have no control over the content of those sites. The
+            inclusion of links does not imply endorsement.
           </p>
         </div>
       </div>
