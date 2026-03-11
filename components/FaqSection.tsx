@@ -7,33 +7,37 @@ import {
 
 const faqs = [
   {
-    q: "Is this the official government website?",
-    a: "No, JanSevaHelp is an independent, free platform. We simplify and aggregate data from official government sources (like india.gov.in) so citizens can find what they need quickly. Always verify and apply on official portals.",
+    q: "Is JanSevaHelp an official government website?",
+    a: "No, JanSevaHelp is an independent informational platform. We aggregate data from various official government sources to make it easier for citizens to discover and understand schemes. Always verify details on official government portals before applying.",
   },
   {
-    q: "How accurate is the eligibility engine?",
-    a: "Our engine is updated regularly based on the latest 2026 ministry guidelines. However, it is an informational tool. Final eligibility is always determined by government officials when you submit your formal application.",
+    q: "How often is the scheme information updated?",
+    a: "Our team regularly monitors official government announcements and portals to ensure our data, application procedures, and deadlines are current for 2026.",
   },
   {
-    q: "Do I need to upload my Aadhaar or PAN card?",
-    a: "Absolutely not. We never ask for sensitive documents, Aadhaar numbers, or OTPs. Our checker only requires basic demographic info (like age, state, and income bracket) to show you relevant schemes.",
+    q: "Do I need to pay to use this service?",
+    a: "Absolutely not. JanSevaHelp is a 100% free public service. We will never ask you for money to view schemes, read guides, or access application links.",
   },
   {
-    q: "Is this service completely free?",
-    a: "Yes. JanSevaHelp is a 100% free public service tool. We will never ask you for money to check eligibility or read our guides.",
+    q: "Can I apply for schemes directly on your website?",
+    a: "We provide direct, verified links to official government websites where you can safely submit your applications. We do not host the actual application forms to ensure your data remains secure on government servers.",
+  },
+  {
+    q: "How can I find the right scheme for me?",
+    a: "You can use the search bar or the category filters (e.g., Agriculture, Housing, Healthcare) on our directory page to find schemes that match your specific needs.",
   },
 ];
 
 export default function FaqSection() {
   return (
-    <section className="py-24 bg-white">
+    <section className="py-24 bg-slate-50">
       <div className="container mx-auto px-4 max-w-4xl">
-        <div className="text-center mb-12">
-          <h2 className="text-4xl md:text-5xl font-extrabold text-slate-900 tracking-tight mb-4">
+        <div className="text-center mb-16">
+          <h2 className="text-4xl md:text-5xl font-black text-slate-900 tracking-tight mb-4">
             Frequently Asked Questions
           </h2>
-          <p className="text-lg text-slate-500">
-            Everything you need to know about how JanSevaHelp works.
+          <p className="text-lg text-slate-500 font-medium">
+            Everything you need to know about using JanSevaHelp.
           </p>
         </div>
 
@@ -42,9 +46,9 @@ export default function FaqSection() {
             <AccordionItem
               key={i}
               value={`item-${i}`}
-              className="bg-slate-50 border border-slate-100 rounded-2xl px-6 py-2 shadow-sm data-[state=open]:bg-white data-[state=open]:border-indigo-200 data-[state=open]:shadow-md transition-all"
+              className="bg-white border border-slate-200 rounded-3xl px-6 py-2 shadow-sm hover:border-slate-300 data-[state=open]:border-slate-900 data-[state=open]:shadow-md transition-all duration-300"
             >
-              <AccordionTrigger className="text-left text-lg md:text-xl font-bold text-slate-800 hover:text-indigo-600 hover:no-underline py-4">
+              <AccordionTrigger className="text-left text-lg md:text-xl font-bold text-slate-900 hover:text-slate-600 hover:no-underline py-4">
                 {faq.q}
               </AccordionTrigger>
               <AccordionContent className="text-slate-600 text-base md:text-lg leading-relaxed pb-6">

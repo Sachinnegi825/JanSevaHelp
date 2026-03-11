@@ -1,3 +1,6 @@
+import DOMPurify from "isomorphic-dompurify";
+
+
 // lib/constants.ts
 
 export const BRAND_COLORS = {
@@ -38,3 +41,17 @@ export const POPULAR_SCHEMES =[
     bgColor: "bg-rose-50",
   },
 ];
+
+
+
+export function cleanHTML(html: string) {
+  if (!html) return "";
+
+  let cleaned = DOMPurify.sanitize(html);
+
+  cleaned = cleaned.replace(/(<br\s*\/?>\s*){2,}/g, "<br>");
+  cleaned = cleaned.replace(/<p>\s*<\/p>/g, "");
+  cleaned = cleaned.replace(/\n\s*\n/g, "\n");
+
+  return cleaned;
+}

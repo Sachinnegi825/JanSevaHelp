@@ -1,27 +1,27 @@
-import { FileText, Sparkles, CheckCircle2 } from "lucide-react";
+import { Search, FileText, CheckCircle2 } from "lucide-react";
 
 const steps = [
   {
     id: 1,
-    title: "Answer 6 Questions",
+    title: "Search & Browse",
     description:
-      "Provide basic, non-sensitive details like state, age, and occupation in our secure form.",
-    icon: <FileText className="h-7 w-7 text-indigo-600" />,
+      "Easily find government schemes, scholarships, and public services by category, state, or keywords.",
+    icon: <Search className="h-7 w-7 text-indigo-600" />,
     color: "bg-indigo-100",
   },
   {
     id: 2,
-    title: "AI Rule Matching",
+    title: "Read Guidelines",
     description:
-      "Our engine instantly scans 1000+ state and central government rules to find your matches.",
-    icon: <Sparkles className="h-7 w-7 text-violet-600" />,
+      "Understand exact eligibility criteria, required documents, and step-by-step processes in simple language.",
+    icon: <FileText className="h-7 w-7 text-violet-600" />,
     color: "bg-violet-100",
   },
   {
     id: 3,
-    title: "Claim Your Benefits",
+    title: "Apply Easily",
     description:
-      "Get personalized application links, official portals, and exact document checklists.",
+      "Get safe, direct links to official government portals to submit your applications with complete confidence.",
     icon: <CheckCircle2 className="h-7 w-7 text-emerald-600" />,
     color: "bg-emerald-100",
   },
@@ -36,8 +36,8 @@ export default function HowItWorks() {
             How It Works
           </h2>
           <p className="text-xl text-slate-500 max-w-2xl mx-auto">
-            From confusing government portals to a clear list of benefits in
-            just 3 simple steps.
+            From confusing government portals to clear, actionable steps in just
+            3 simple stages.
           </p>
         </div>
 

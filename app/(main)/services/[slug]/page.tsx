@@ -121,7 +121,7 @@ export default async function ServiceDetailPage({
           <img
             src={scheme.imageUrl}
             alt={scheme.name}
-            className="w-full h-64 md:h-96 object-cover rounded-[2rem] border border-slate-100 shadow-xl mb-12"
+            className="w-full h-64 md:h-96 object-fill rounded-[2rem] border border-slate-100 shadow-xl mb-12"
           />
         )}
 
@@ -186,24 +186,36 @@ export default async function ServiceDetailPage({
 
               <div className="bg-slate-50 border border-slate-200 rounded-[2rem] p-6 md:p-8 shadow-sm">
                 <div className="space-y-1">
-                  {scheme.steps.map((step: string, i: number) => (
-                    <div key={i} className="group">
-                      {step.trim() === "" ? (
-                        // Use a responsive height block instead of <br /> for perfect vertical rhythm
-                        <div className="h-6 md:h-8" aria-hidden="true" />
-                      ) : (
-                        <div className="flex items-start gap-4 mb-3">
-                          {/* Subtle animated dot for each paragraph */}
-                          <div className="mt-2.5 h-2 w-2 rounded-full bg-violet-300 shrink-0 group-hover:bg-violet-600 group-hover:scale-125 transition-all duration-300" />
+                  {scheme.steps.map((step: string, i: number) => {
+                    const isSeparator = step.trim() === "";
+                    const isBoldStep =
+                      i === 0 || scheme.steps[i - 1]?.trim() === "";
 
-                          {/* Highly readable text styling */}
-                          <p className="text-slate-700 text-[1.1rem] leading-relaxed font-medium">
-                            {step}
-                          </p>
-                        </div>
-                      )}
-                    </div>
-                  ))}
+                    return (
+                      <div key={i} className="group">
+                        {isSeparator ? (
+                          <div className="h-6 md:h-8" aria-hidden="true" />
+                        ) : (
+                          <div className="flex items-start gap-4 mb-3">
+                            {/* Dot only for normal steps */}
+                            {!isBoldStep && (
+                              <div className="mt-2.5 h-2 w-2 rounded-full bg-violet-300 shrink-0 group-hover:bg-violet-600 group-hover:scale-125 transition-all duration-300" />
+                            )}
+
+                            <p
+                              className={`text-[1.1rem] leading-relaxed ${
+                                isBoldStep
+                                  ? "font-bold text-slate-900"
+                                  : "font-medium text-slate-700"
+                              }`}
+                            >
+                              {step}
+                            </p>
+                          </div>
+                        )}
+                      </div>
+                    );
+                  })}
                 </div>
               </div>
             </section>
