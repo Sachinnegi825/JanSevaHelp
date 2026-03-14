@@ -20,7 +20,7 @@ export default function HeroSection() {
         </h1>
 
         <p className="text-lg md:text-xl text-slate-600 mb-10 font-medium leading-relaxed max-w-2xl mx-auto">
-          One-stop platform to find every Government Scheme, Application Guide,
+          One-stop platform to find every Government Scheme,
           and Public Service in India. 100% Free & Verified.
         </p>
 

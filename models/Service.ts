@@ -4,7 +4,7 @@ const ServiceSchema = new mongoose.Schema({
   // General Info
   name: { type: String, required: true },
   slug: { type: String, required: true, unique: true },
-  type: { type: String, enum: ['scheme', 'guide', 'service'], required: true },
+  type: { type: String, enum: ['scheme', 'service'], required: true },
   category: { type: String, required: true }, // e.g., 'agriculture', 'identity', 'housing'
   
   // Content

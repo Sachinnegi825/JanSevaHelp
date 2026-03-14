@@ -7,7 +7,7 @@ import "./globals.css";
 export const metadata: Metadata = {
   metadataBase: new URL("https://www.jansevahelp.com"),
   title: {
-    default: "JanSevaHelp | All Government Schemes & Services Guide 2026",
+    default: "JanSevaHelp | All Government Schemes & Services 2026",
     template: "%s | JanSevaHelp",
   },
   description:
@@ -24,7 +24,7 @@ export const metadata: Metadata = {
     type: "website",
     locale: "en_IN",
     siteName: "JanSevaHelp",
-    title: "JanSevaHelp | Government Schemes & Services Guide",
+    title: "JanSevaHelp | Government Schemes & Services",
     description:
       "Browse our comprehensive directory of government schemes and public services in India.",
   },

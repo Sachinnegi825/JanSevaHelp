@@ -1,11 +1,12 @@
 "use client";
 
-import { useRouter, useSearchParams } from "next/navigation";
+import { useRouter, useSearchParams, usePathname } from "next/navigation";
 import { STATES, CATEGORIES } from "../admin/FilterDropdowns";
 
 export default function FormFilters() {
   const router = useRouter();
   const searchParams = useSearchParams();
+  const pathname = usePathname();
 
   const updateFilter = (key: string, value: string) => {
     const params = new URLSearchParams(searchParams.toString());
@@ -13,7 +14,7 @@ export default function FormFilters() {
     else params.delete(key);
 
     params.delete("page");
-    router.push(`/schemes?${params.toString()}`);
+    router.push(`${pathname}?${params.toString()}`);
   };
 
   return (

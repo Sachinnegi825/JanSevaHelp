@@ -1,5 +1,6 @@
 import { MetadataRoute } from 'next';
 import { getAllServices } from '@/app/actions/serviceActions';
+import { IService } from '@/lib/types';
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const baseUrl = 'https://www.jansevahelp.com'; // Change to your actual domain when deploying
@@ -8,7 +9,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const allItems = await getAllServices();
 
   // Automatically sort URLs into /schemes or /services based on their database type
-  const dynamicUrls = allItems.map((item: any) => {
+  const dynamicUrls = allItems.map((item: IService) => {
     const folderPath = item.type === 'scheme' ? 'schemes' : 'services';
     
     return {

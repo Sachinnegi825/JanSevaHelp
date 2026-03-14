@@ -18,6 +18,7 @@ import {
   Calendar,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { IService, FAQ } from "@/lib/types";
 
 // 1. DYNAMIC SEO METADATA
 export async function generateMetadata({
@@ -43,6 +44,9 @@ export default async function SchemeDetailPage({
 }) {
   const { slug } = await params;
   const scheme = await getServiceBySlug(slug);
+  
+  if (!scheme) notFound();
+
   const jsonLdArticle = {
     "@context": "https://schema.org",
     "@type": "Article",
@@ -58,7 +62,7 @@ export default async function SchemeDetailPage({
     jsonLdFaq = {
       "@context": "https://schema.org",
       "@type": "FAQPage",
-      mainEntity: scheme.faqs.map((faq: any) => ({
+      mainEntity: scheme.faqs.map((faq: FAQ) => ({
         "@type": "Question",
         name: faq.question,
         acceptedAnswer: {
@@ -68,8 +72,6 @@ export default async function SchemeDetailPage({
       })),
     };
   }
-
-  if (!scheme) notFound();
 
   return (
     <>
@@ -97,7 +99,7 @@ export default async function SchemeDetailPage({
           </p>
           <div className="flex items-center gap-2 mt-4 text-sm text-slate-500">
             <Calendar className="h-4 w-4" />
-            Last updated: {new Date(scheme.lastUpdated).toLocaleDateString()}
+            Last updated: {scheme.lastUpdated ? new Date(scheme.lastUpdated).toLocaleDateString() : 'N/A'}
           </div>
         </div>
 
@@ -172,7 +174,7 @@ export default async function SchemeDetailPage({
                 Asked Questions
               </h3>
               <Accordion type="single" collapsible className="w-full">
-                {scheme.faqs.map((faq: any, i: number) => (
+                {scheme.faqs.map((faq: FAQ, i: number) => (
                   <AccordionItem key={i} value={`item-${i}`}>
                     <AccordionTrigger className="text-left font-semibold">
                       {faq.question}

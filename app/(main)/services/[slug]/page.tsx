@@ -19,6 +19,7 @@ import {
   MapPin,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { IService, FAQ } from "@/lib/types";
 
 export async function generateMetadata({
   params,
@@ -43,6 +44,8 @@ export default async function ServiceDetailPage({
 }) {
   const { slug } = await params;
   const scheme = await getServiceBySlug(slug);
+  
+  if (!scheme) notFound();
 
   const jsonLdArticle = {
     "@context": "https://schema.org",
@@ -59,7 +62,7 @@ export default async function ServiceDetailPage({
     jsonLdFaq = {
       "@context": "https://schema.org",
       "@type": "FAQPage",
-      mainEntity: scheme.faqs.map((faq: any) => ({
+      mainEntity: scheme.faqs.map((faq: FAQ) => ({
         "@type": "Question",
         name: faq.question,
         acceptedAnswer: {
@@ -69,8 +72,6 @@ export default async function ServiceDetailPage({
       })),
     };
   }
-
-  if (!scheme) notFound();
 
   return (
     <>
@@ -109,11 +110,11 @@ export default async function ServiceDetailPage({
           <div className="flex items-center gap-2 mt-6 text-sm font-bold text-slate-400 uppercase tracking-wider">
             <Calendar className="h-4 w-4" />
             Last updated:{" "}
-            {new Date(scheme.lastUpdated).toLocaleDateString("en-IN", {
+            {scheme.lastUpdated ? new Date(scheme.lastUpdated).toLocaleDateString("en-IN", {
               day: "numeric",
               month: "long",
               year: "numeric",
-            })}
+            }) : 'N/A'}
           </div>
         </div>
 
@@ -228,7 +229,7 @@ export default async function ServiceDetailPage({
                 Asked Questions
               </h3>
               <Accordion type="single" collapsible className="w-full">
-                {scheme.faqs.map((faq: any, i: number) => (
+                {scheme.faqs.map((faq: FAQ, i: number) => (
                   <AccordionItem
                     key={i}
                     value={`item-${i}`}

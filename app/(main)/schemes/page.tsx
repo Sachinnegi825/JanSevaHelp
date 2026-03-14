@@ -2,7 +2,9 @@ import { getFilteredServices } from "@/app/actions/serviceActions";
 import Link from "next/link";
 import { Metadata } from "next";
 import FormFilters from "@/components/forms/FormFilters";
-import { ArrowRight, MapPin, Inbox, Search } from "lucide-react";
+import { ArrowRight, MapPin, Inbox } from "lucide-react";
+import { SearchInput } from "@/components/ui/SearchInput";
+import { IService } from "@/lib/types";
 
 export const metadata: Metadata = {
   title: "Government Schemes Directory | JanSevaHelp",
@@ -13,7 +15,7 @@ export const metadata: Metadata = {
 export default async function SchemesPage({
   searchParams,
 }: {
-  searchParams: Promise<any>;
+  searchParams: Promise<{ q?: string; category?: string; state?: string; page?: string }>;
 }) {
   const params = await searchParams;
   const page = Number(params.page) || 1;
@@ -33,6 +35,10 @@ export default async function SchemesPage({
           <h1 className="text-3xl md:text-4xl font-black text-slate-900 mb-3 tracking-tight">
             Find Your <span className="text-indigo-600">Perfect Scheme</span>
           </h1>
+          <p className="text-slate-500 font-medium md:text-lg mb-8">
+            Search across 500+ government schemes updated for 2026.
+          </p>
+          <SearchInput placeholder="Search schemes by name, category, or keywords..." />
         </div>
 
         <div className="flex flex-col md:flex-row gap-8 items-start">
@@ -56,7 +62,7 @@ export default async function SchemesPage({
               </div>
             ) : (
               <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-                {services.map((s: any) => (
+                {services.map((s: IService) => (
                   <article
                     key={s._id}
                     className="bg-white rounded-3xl border border-slate-200 p-8 hover:shadow-xl transition-all h-full flex flex-col group"
@@ -74,7 +80,7 @@ export default async function SchemesPage({
                         {s.rules?.state || "All India"}
                       </div>
                       <Link href={`/schemes/${s.slug}`}>
-                        <div className="h-10 w-10 rounded-xl bg-slate-50 flex items-center justify-center hover:bg-indigo-600 hover:text-white">
+                        <div className="h-10 w-10 rounded-xl bg-slate-50 flex items-center justify-center hover:bg-indigo-600 hover:text-white transition-colors shadow-sm">
                           <ArrowRight className="w-5 h-5" />
                         </div>
                       </Link>
@@ -89,7 +95,10 @@ export default async function SchemesPage({
               <div className="flex gap-2 justify-center mt-10">
                 {Array.from({ length: totalPages }, (_, i) => {
                   const pageNum = i + 1;
-                  const urlParams = new URLSearchParams(params as any);
+                  const urlParams = new URLSearchParams();
+                  if (params.q) urlParams.set("q", params.q);
+                  if (params.category) urlParams.set("category", params.category);
+                  if (params.state) urlParams.set("state", params.state);
                   urlParams.set("page", pageNum.toString());
 
                   return (

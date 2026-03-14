@@ -1,6 +1,7 @@
 import { connectToDatabase } from "@/lib/mongodb";
 import Service from "@/models/Service";
 import ServiceForm from "@/components/admin/ServiceForm";
+import { FAQ } from "@/lib/types";
 
 export default async function EditPage({
   params,
@@ -10,6 +11,7 @@ export default async function EditPage({
   const { id } = await params;
   await connectToDatabase();
   const service = await Service.findById(id).lean();
+  if (!service) return <div>Not found</div>;
 
   // Flatten the nested object for the form
   const defaultValues = {
@@ -22,7 +24,7 @@ export default async function EditPage({
     eligibility: service.eligibility?.join("\n"),
     documents: service.documents?.join("\n"),
     steps: service.steps?.join("\n"),
-    faqs: service.faqs?.map((f: any) => `${f.question}|${f.answer}`).join("\n"),
+    faqs: service.faqs?.map((f: FAQ) => `${f.question}|${f.answer}`).join("\n"),
   };
 
   return (

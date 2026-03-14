@@ -1,14 +1,16 @@
 import { getAllServices } from "@/app/actions/serviceActions";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { ShieldCheck, BookOpen, Settings, Users } from "lucide-react";
+import { IService } from "@/lib/types";
+import { ReactNode } from "react";
 
 export default async function AdminDashboard() {
   const services = await getAllServices();
 
   const stats = {
     total: services.length,
-    schemes: services.filter((s: any) => s.type === "scheme").length,
-    services: services.filter((s: any) => s.type === "service").length,
+    schemes: services.filter((s: IService) => s.type === "scheme").length,
+    services: services.filter((s: IService) => s.type === "service").length,
   };
 
   return (
@@ -44,7 +46,7 @@ function StatCard({
 }: {
   title: string;
   count: number;
-  icon: any;
+  icon: ReactNode;
 }) {
   return (
     <Card>

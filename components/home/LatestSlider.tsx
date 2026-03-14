@@ -1,5 +1,6 @@
 import { getAllServices } from "@/app/actions/serviceActions";
 import Link from "next/link";
+import { IService } from "@/lib/types";
 
 export default async function LatestSlider() {
   const all = await getAllServices();
@@ -9,7 +10,7 @@ export default async function LatestSlider() {
   return (
     <div className="py-6 bg-slate-900 text-slate-200 overflow-hidden border-b border-slate-800">
       <div className="flex animate-marquee whitespace-nowrap gap-12 w-max pr-12">
-        {[...latest, ...latest, ...latest].map((item: any, i: number) => (
+        {[...latest, ...latest, ...latest].map((item: IService, i: number) => (
           <Link
             key={i}
             href={`/services/${item.slug}`}

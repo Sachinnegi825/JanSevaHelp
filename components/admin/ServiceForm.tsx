@@ -7,15 +7,16 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { CATEGORIES, STATES } from "./FilterDropdowns";
+import { IService } from "@/lib/types";
 
 export default function ServiceForm({
   defaultValues,
   serviceId,
 }: {
-  defaultValues?: any;
+  defaultValues?: Partial<IService>;
   serviceId?: string;
 }) {
-  const { register, handleSubmit, watch, setValue, reset } = useForm({
+  const { register, handleSubmit, watch, setValue, reset } = useForm<Partial<IService>>({
     defaultValues: defaultValues || {},
   });
 
@@ -36,7 +37,7 @@ export default function ServiceForm({
       const saved = localStorage.getItem("serviceFormDraft");
       if (saved) {
         const parsed = JSON.parse(saved);
-        Object.keys(parsed).forEach((key) => setValue(key, parsed[key]));
+        Object.keys(parsed).forEach((key) => setValue(key as keyof IService, parsed[key]));
         if (parsed.imageUrl) setImageBase64(parsed.imageUrl);
       }
     }
@@ -60,7 +61,7 @@ export default function ServiceForm({
     reader.readAsDataURL(file);
   };
 
-  const onSubmit = async (data: any) => {
+  const onSubmit = async (data: Partial<IService> | any) => {
     const formattedData = {
       ...data,
       imageUrl: imageBase64,
@@ -122,7 +123,6 @@ export default function ServiceForm({
           className="p-3 border rounded-xl bg-slate-50"
         >
           <option value="scheme">Scheme</option>
-          <option value="guide">Guide</option>
           <option value="service">Service</option>
         </select>
         <select

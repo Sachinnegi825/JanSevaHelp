@@ -3,6 +3,8 @@ import Link from "next/link";
 import { Metadata } from "next";
 import FormFilters from "@/components/forms/FormFilters";
 import { ArrowRight, MapPin, Inbox } from "lucide-react";
+import { SearchInput } from "@/components/ui/SearchInput";
+import { IService } from "@/lib/types";
 
 export const metadata: Metadata = {
   title: "All Government Schemes & Services | JanSevaHelp",
@@ -14,13 +16,17 @@ type Props = {
   searchParams: Promise<{ [key: string]: string | undefined }>;
 };
 
-export default async function AllServicesPage({ searchParams }: Props) {
+export default async function AllServicesPage({
+  searchParams,
+}: {
+  searchParams: Promise<{ q?: string; category?: string; state?: string; page?: string; type?: string }>;
+}) {
   const params = await searchParams;
   const page = Number(params.page) || 1;
 
   const { data: services, totalPages } = await getFilteredServices({
     search: params.q,
-    type: params.type,
+    type: "service",
     category: params.category,
     state: params.state,
     page: page,
@@ -33,12 +39,19 @@ export default async function AllServicesPage({ searchParams }: Props) {
           <h1 className="text-3xl md:text-4xl font-black text-slate-900 mb-3 tracking-tight">
             Find Your <span className="text-indigo-600">Perfect Service</span>
           </h1>
-          <p className="text-slate-500 font-medium md:text-lg">
+          <p className="text-slate-500 font-medium md:text-lg mb-8">
             Browse active government schemes, forms, and essential services.
           </p>
+          <SearchInput placeholder="Search services by name, category, or keywords..." />
         </div>
 
         <div className="flex flex-col md:flex-row gap-8 items-start">
+          <aside className="w-full md:w-64 md:sticky top-24 space-y-6">
+            <div className="bg-white p-6 rounded-3xl border border-slate-200 shadow-sm">
+              <FormFilters />
+            </div>
+          </aside>
+
           {/* MAIN CONTENT */}
           <div className="flex-1 w-full">
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 items-stretch">
@@ -59,7 +72,7 @@ export default async function AllServicesPage({ searchParams }: Props) {
                   </Link>
                 </div>
               ) : (
-                services.map((s: any) => (
+                services.map((s: IService) => (
                   <article
                     key={s._id}
                     className="group relative bg-white rounded-[2rem] border border-slate-200 p-6 hover:shadow-[0_20px_50px_rgba(79,70,229,0.08)] transition-all duration-300 h-full flex flex-col"
@@ -106,7 +119,10 @@ export default async function AllServicesPage({ searchParams }: Props) {
               <div className="flex gap-2 justify-center mt-10">
                 {Array.from({ length: totalPages }, (_, i) => {
                   const pageNum = i + 1;
-                  const urlParams = new URLSearchParams(params as any);
+                  const urlParams = new URLSearchParams();
+                  if (params.q) urlParams.set("q", params.q);
+                  if (params.category) urlParams.set("category", params.category);
+                  if (params.state) urlParams.set("state", params.state);
                   urlParams.set("page", pageNum.toString());
 
                   return (
@@ -130,3 +146,4 @@ export default async function AllServicesPage({ searchParams }: Props) {
     </div>
   );
 }
+    

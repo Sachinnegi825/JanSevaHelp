@@ -1,19 +1,21 @@
 import {
-  getPaginatedServices,
+  getFilteredServices,
   deleteService,
 } from "@/app/actions/serviceActions";
 import { Button } from "@/components/ui/button";
 import Link from "next/link";
 import FilterDropdowns from "@/components/admin/FilterDropdowns";
+import { IService } from "@/lib/types";
 
 export default async function ListServicesPage({
   searchParams,
 }: {
-  searchParams: Promise<any>;
+  searchParams: Promise<{ q?: string; type?: string; category?: string; state?: string; page?: string }>;
 }) {
   const params = await searchParams;
   const page = Number(params.page) || 1;
-  const { data, totalPages } = await getPaginatedServices({
+  const { data, totalPages } = await getFilteredServices({
+    search: params.q,
     type: params.type,
     state: params.state,
     category: params.category,
@@ -28,7 +30,7 @@ export default async function ListServicesPage({
       <FilterDropdowns />
 
       <div className="bg-white rounded-lg border shadow-sm">
-        {data.map((s: any) => (
+        {data.map((s: IService) => (
           <div
             key={s._id}
             className="p-4 border-b flex justify-between items-center hover:bg-slate-50 transition-colors"
@@ -68,7 +70,7 @@ export default async function ListServicesPage({
         {Array.from({ length: totalPages }, (_, i) => (
           <Link
             key={i}
-            href={`?page=${i + 1}&type=${params.type || ""}&state=${params.state || ""}`}
+            href={`?page=${i + 1}&type=${params.type || ""}&state=${params.state || ""}&category=${params.category || ""}`}
           >
             <Button
               variant={page === i + 1 ? "default" : "outline"}

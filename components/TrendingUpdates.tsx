@@ -2,14 +2,15 @@ import Link from "next/link";
 import { getAllServices } from "@/app/actions/serviceActions";
 import { ChevronRight, Sparkles, Zap } from "lucide-react";
 import CategoryGrid from "./CategoryGrid";
+import { IService } from "@/lib/types";
 
 export default async function TrendingUpdates() {
   const allData = await getAllServices();
 
   // Get top 10 for each category
-  const schemes = allData.filter((s: any) => s.type === "scheme").slice(0, 12);
+  const schemes = allData.filter((s: IService) => s.type === "scheme").slice(0, 12);
   const services = allData
-    .filter((s: any) => s.type === "service")
+    .filter((s: IService) => s.type === "service")
     .slice(0, 10);
 
   return (
@@ -42,7 +43,7 @@ export default async function TrendingUpdates() {
                   No schemes updated yet.
                 </li>
               ) : (
-                schemes.map((item: any, i: number) => (
+                schemes.map((item: IService, i: number) => (
                   <li
                     key={item._id}
                     className="group hover:bg-indigo-50 transition-colors"
@@ -93,7 +94,7 @@ export default async function TrendingUpdates() {
                   No services updated yet.
                 </li>
               ) : (
-                services.map((item: any, i: number) => (
+                services.map((item: IService, i: number) => (
                   <li
                     key={item._id}
                     className="group hover:bg-emerald-50 transition-colors"
