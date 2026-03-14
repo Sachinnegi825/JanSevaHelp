@@ -28,3 +28,14 @@ export interface IService {
   faqs: FAQ[];
   lastUpdated: string | null;
 }
+
+export interface ServiceFormValues extends Omit<IService, 'eligibility' | 'documents' | 'steps' | 'faqs' | 'rules'> {
+  ageMin?: number;
+  incomeMax?: number;
+  occupation?: string;
+  state?: string;
+  eligibility: string;
+  documents: string;
+  steps: string;
+  faqs: string;
+}

@@ -7,16 +7,16 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { CATEGORIES, STATES } from "./FilterDropdowns";
-import { IService } from "@/lib/types";
+import { IService, ServiceFormValues } from "@/lib/types";
 
 export default function ServiceForm({
   defaultValues,
   serviceId,
 }: {
-  defaultValues?: Partial<IService>;
+  defaultValues?: Partial<ServiceFormValues>;
   serviceId?: string;
 }) {
-  const { register, handleSubmit, watch, setValue, reset } = useForm<Partial<IService>>({
+  const { register, handleSubmit, watch, setValue, reset } = useForm<Partial<ServiceFormValues>>({
     defaultValues: defaultValues || {},
   });
 
@@ -37,7 +37,7 @@ export default function ServiceForm({
       const saved = localStorage.getItem("serviceFormDraft");
       if (saved) {
         const parsed = JSON.parse(saved);
-        Object.keys(parsed).forEach((key) => setValue(key as keyof IService, parsed[key]));
+        Object.keys(parsed).forEach((key) => setValue(key as keyof ServiceFormValues, parsed[key]));
         if (parsed.imageUrl) setImageBase64(parsed.imageUrl);
       }
     }
@@ -61,20 +61,24 @@ export default function ServiceForm({
     reader.readAsDataURL(file);
   };
 
-  const onSubmit = async (data: Partial<IService> | any) => {
-    const formattedData = {
-      ...data,
+  const onSubmit = async (data: Partial<ServiceFormValues>) => {
+    const { ageMin, incomeMax, occupation, state, ...baseData } = data;
+
+    const formattedData: Partial<IService> = {
+      ...baseData,
       imageUrl: imageBase64,
       eligibility:
         typeof data.eligibility === "string"
-          ? data.eligibility.split("\n")
-          : data.eligibility,
+          ? data.eligibility.split("\n").filter(Boolean)
+          : [],
       documents:
         typeof data.documents === "string"
-          ? data.documents.split("\n")
-          : data.documents,
+          ? data.documents.split("\n").filter(Boolean)
+          : [],
       steps:
-        typeof data.steps === "string" ? data.steps.split("\n") : data.steps,
+        typeof data.steps === "string" 
+          ? data.steps.split("\n").filter(Boolean) 
+          : [],
       rules: {
         occupation: data.occupation,
         incomeMax: Number(data.incomeMax || 0),
@@ -83,11 +87,11 @@ export default function ServiceForm({
       },
       faqs:
         typeof data.faqs === "string"
-          ? data.faqs.split("\n").map((line: string) => {
+          ? data.faqs.split("\n").filter(Boolean).map((line: string) => {
               const [question, answer] = line.split("|");
-              return { question, answer };
+              return { question: question?.trim() || "", answer: answer?.trim() || "" };
             })
-          : data.faqs,
+          : [],
     };
 
     if (serviceId) await updateService(serviceId, formattedData);
