@@ -21,6 +21,7 @@ export default async function EditPage({
     incomeMax: service.rules?.incomeMax,
     occupation: service.rules?.occupation,
     state: service.rules?.state,
+    introducedDate: service.introducedDate,
     eligibility: service.eligibility?.join("\n"),
     documents: service.documents?.join("\n"),
     steps: service.steps?.join("\n"),

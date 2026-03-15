@@ -55,7 +55,7 @@ export default async function Testimonials() {
   const allTestimonials = [...FEATURED_TESTIMONIALS, ...userReviews];
 
   return (
-    <section className="bg-slate-900 py-24 overflow-hidden relative">
+    <section className="bg-slate-900 py-16 overflow-hidden relative">
       {/* Background Decor */}
       <div className="absolute -top-24 -right-24 w-96 h-96 bg-indigo-600/20 blur-3xl rounded-full"></div>
       <div className="absolute -bottom-24 -left-24 w-96 h-96 bg-violet-600/10 blur-3xl rounded-full"></div>

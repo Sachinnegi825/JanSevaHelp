@@ -29,6 +29,7 @@ const ServiceSchema = new mongoose.Schema({
   // Official Info
   officialLink: { type: String, required: true },
   otherLink:{ type: String }, // For guides, this can be a PDF or video link
+  introducedDate: { type: String }, // Format: YYYY-MM-DD
   
   // SEO & Maintenance
   faqs: [{ question: String, answer: String }],

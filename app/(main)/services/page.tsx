@@ -12,10 +12,6 @@ export const metadata: Metadata = {
     "Browse the complete directory of Indian government schemes, application forms, and essential public services updated for 2026.",
 };
 
-type Props = {
-  searchParams: Promise<{ [key: string]: string | undefined }>;
-};
-
 export default async function AllServicesPage({
   searchParams,
 }: {
@@ -73,43 +69,41 @@ export default async function AllServicesPage({
                 </div>
               ) : (
                 services.map((s: IService) => (
-                  <article
-                    key={s._id}
-                    className="group relative bg-white rounded-[2rem] border border-slate-200 p-6 hover:shadow-[0_20px_50px_rgba(79,70,229,0.08)] transition-all duration-300 h-full flex flex-col"
-                  >
-                    <div className="flex flex-wrap gap-2 items-center mb-5">
-                      <span className="px-3 py-1 rounded-full text-[10px] font-black uppercase tracking-widest bg-indigo-50 text-indigo-700 border border-indigo-100">
-                        {s.type}
-                      </span>
-                      {s.category && (
-                        <span className="px-3 py-1 rounded-full text-[10px] font-black uppercase tracking-widest bg-emerald-50 text-emerald-700 border border-emerald-100">
-                          {s.category}
+                  <Link key={s._id} href={`/services/${s.slug}`} className="group">
+                    <article
+                      className="relative bg-white rounded-[2rem] border border-slate-200 p-6 hover:shadow-[0_20px_50px_rgba(79,70,229,0.08)] transition-all duration-300 h-full flex flex-col hover:-translate-y-1 hover:border-indigo-100"
+                    >
+                      <div className="flex flex-wrap gap-2 items-center mb-5">
+                        <span className="px-3 py-1 rounded-full text-[10px] font-black uppercase tracking-widest bg-indigo-50 text-indigo-700 border border-indigo-100 group-hover:bg-indigo-600 group-hover:text-white transition-colors">
+                          {s.type}
                         </span>
-                      )}
-                    </div>
-
-                    <h3 className="text-xl font-bold text-slate-900 group-hover:text-indigo-600 transition-colors mb-3 leading-tight line-clamp-2">
-                      {s.name}
-                    </h3>
-
-                    <p className="text-slate-500 text-sm mb-6 flex-grow line-clamp-3 leading-relaxed">
-                      {s.summary}
-                    </p>
-
-                    <div className="pt-4 border-t border-slate-50 flex items-center justify-between mt-auto">
-                      <div className="flex items-center gap-1.5 text-xs font-bold text-slate-400 uppercase tracking-wider">
-                        <MapPin className="w-4 h-4 text-indigo-400" />
-                        {s.rules?.state || "All India"}
+                        {s.category && (
+                          <span className="px-3 py-1 rounded-full text-[10px] font-black uppercase tracking-widest bg-emerald-50 text-emerald-700 border border-emerald-100 group-hover:bg-emerald-600 group-hover:text-white transition-colors">
+                            {s.category}
+                          </span>
+                        )}
                       </div>
 
-                      {/* FIXED URL LINK TO /services/ */}
-                      <Link href={`/services/${s.slug}`}>
-                        <div className="h-12 w-12 rounded-xl bg-slate-50 text-slate-400 group-hover:bg-indigo-600 group-hover:text-white transition-all flex items-center justify-center shadow-sm">
-                          <ArrowRight className="w-5 h-5" />
+                      <h3 className="text-xl font-bold text-slate-900 group-hover:text-indigo-600 transition-colors mb-3 leading-tight line-clamp-2">
+                        {s.name}
+                      </h3>
+
+                      <p className="text-slate-500 text-sm mb-6 grow line-clamp-3 leading-relaxed">
+                        {s.summary}
+                      </p>
+
+                      <div className="pt-4 border-t border-slate-50 flex items-center justify-between mt-auto">
+                        <div className="flex items-center gap-1.5 text-xs font-bold text-slate-400 uppercase tracking-wider">
+                          <MapPin className="w-4 h-4 text-indigo-400" />
+                          {s.rules?.state || "All India"}
                         </div>
-                      </Link>
-                    </div>
-                  </article>
+
+                        <div className="h-12 w-12 rounded-xl bg-slate-50 text-slate-400 group-hover:bg-indigo-600 group-hover:text-white transition-all flex items-center justify-center shadow-sm">
+                          <ArrowRight className="w-5 h-5 group-hover:translate-x-0.5 transition-transform" />
+                        </div>
+                      </div>
+                    </article>
+                  </Link>
                 ))
               )}
             </div>
@@ -131,7 +125,7 @@ export default async function AllServicesPage({
                       href={`/services?${urlParams.toString()}`}
                     >
                       <button
-                        className={`h-10 w-10 rounded-xl font-bold transition-colors ${page === pageNum ? "bg-indigo-600 text-white shadow-md" : "bg-white text-slate-600 border border-slate-200 hover:bg-slate-50"}`}
+                        className={`h-10 w-10 cursor-pointer rounded-xl font-bold transition-colors ${page === pageNum ? "bg-indigo-600 text-white shadow-md" : "bg-white text-slate-600 border border-slate-200 hover:bg-slate-50"}`}
                       >
                         {pageNum}
                       </button>
@@ -146,4 +140,3 @@ export default async function AllServicesPage({
     </div>
   );
 }
-    

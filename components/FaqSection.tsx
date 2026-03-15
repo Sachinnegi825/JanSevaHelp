@@ -30,7 +30,7 @@ const faqs = [
 
 export default function FaqSection() {
   return (
-    <section className="py-24 bg-slate-50">
+    <section className="py-16 bg-slate-50">
       <div className="container mx-auto px-4 max-w-4xl">
         <div className="text-center mb-16">
           <h2 className="text-4xl md:text-5xl font-black text-slate-900 tracking-tight mb-4">
@@ -46,9 +46,9 @@ export default function FaqSection() {
             <AccordionItem
               key={i}
               value={`item-${i}`}
-              className="bg-white border border-slate-200 rounded-3xl px-6 py-2 shadow-sm hover:border-slate-300 data-[state=open]:border-slate-900 data-[state=open]:shadow-md transition-all duration-300"
+              className="bg-white cursor-pointer border border-slate-200 rounded-3xl px-6 py-2 shadow-sm hover:border-slate-300 data-[state=open]:border-slate-900 data-[state=open]:shadow-md transition-all duration-300"
             >
-              <AccordionTrigger className="text-left text-lg md:text-xl font-bold text-slate-900 hover:text-slate-600 hover:no-underline py-4">
+              <AccordionTrigger className="text-left cursor-pointer text-lg md:text-xl font-bold text-slate-900 hover:text-slate-600 hover:no-underline py-4">
                 {faq.q}
               </AccordionTrigger>
               <AccordionContent className="text-slate-600 text-base md:text-lg leading-relaxed pb-6">

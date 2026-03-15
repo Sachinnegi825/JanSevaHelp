@@ -11,7 +11,7 @@ export default async function TrendingUpdates() {
   const schemes = allData.filter((s: IService) => s.type === "scheme").slice(0, 12);
   const services = allData
     .filter((s: IService) => s.type === "service")
-    .slice(0, 10);
+    .slice(0, 13);
 
   return (
     <section className="py-16 bg-slate-50">
@@ -105,8 +105,8 @@ export default async function TrendingUpdates() {
                     >
                       <ChevronRight className="h-5 w-5 text-emerald-500 shrink-0 mt-0.5 group-hover:text-emerald-700 transition-colors" />
                       <span className="font-bold text-slate-700 group-hover:text-emerald-700 leading-snug">
-                        {item.name} Registration / Update
-                        {i < 2 && (
+                        {item.name} 
+                        {i < 4 && (
                           <span className="ml-2 inline-flex items-center px-1.5 py-0.5 rounded text-[10px] font-black bg-red-600 text-white animate-pulse uppercase tracking-wider">
                             Hot
                           </span>

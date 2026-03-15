@@ -25,15 +25,17 @@ export interface IService {
   steps: string[];
   officialLink: string;
   otherLink?: string;
+  introducedDate?: string;
   faqs: FAQ[];
   lastUpdated: string | null;
 }
 
-export interface ServiceFormValues extends Omit<IService, 'eligibility' | 'documents' | 'steps' | 'faqs' | 'rules'> {
+export interface ServiceFormValues extends Omit<IService, 'eligibility' | 'documents' | 'steps' | 'faqs' | 'rules' | 'introducedDate'> {
   ageMin?: number;
   incomeMax?: number;
   occupation?: string;
   state?: string;
+  introducedDate?: string;
   eligibility: string;
   documents: string;
   steps: string;

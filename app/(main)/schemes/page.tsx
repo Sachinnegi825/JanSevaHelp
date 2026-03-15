@@ -63,29 +63,34 @@ export default async function SchemesPage({
             ) : (
               <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
                 {services.map((s: IService) => (
-                  <article
-                    key={s._id}
-                    className="bg-white rounded-3xl border border-slate-200 p-8 hover:shadow-xl transition-all h-full flex flex-col group"
-                  >
-                    <span className="px-3 py-1 rounded-full text-[10px] font-black uppercase bg-indigo-50 text-indigo-700 w-fit mb-4">
-                      {s.category}
-                    </span>
-                    <h3 className="text-xl font-bold mb-3">{s.name}</h3>
-                    <p className="text-slate-500 text-sm mb-6 flex-grow line-clamp-2">
-                      {s.summary}
-                    </p>
-                    <div className="pt-4 border-t flex items-center justify-between mt-auto">
-                      <div className="text-xs font-bold text-slate-400 uppercase flex items-center gap-1">
-                        <MapPin className="w-4 h-4" />{" "}
-                        {s.rules?.state || "All India"}
-                      </div>
-                      <Link href={`/schemes/${s.slug}`}>
-                        <div className="h-10 w-10 rounded-xl bg-slate-50 flex items-center justify-center hover:bg-indigo-600 hover:text-white transition-colors shadow-sm">
-                          <ArrowRight className="w-5 h-5" />
+                  <Link key={s._id} href={`/schemes/${s.slug}`} className="group">
+                    <article
+                      className="bg-white rounded-3xl border border-slate-200 p-8 hover:shadow-xl hover:border-indigo-100 transition-all duration-300 h-full flex flex-col hover:-translate-y-1"
+                    >
+                      <span className="px-3 py-1 rounded-full text-[10px] font-black uppercase bg-indigo-50 text-indigo-700 w-fit mb-4 group-hover:bg-indigo-600 group-hover:text-white transition-colors">
+                        {s.category}
+                      </span>
+                      
+                      <h3 className="text-xl font-bold mb-3 group-hover:text-indigo-600 transition-colors">
+                        {s.name}
+                      </h3>
+                      
+                      <p className="text-slate-500 text-sm mb-6 grow line-clamp-2">
+                        {s.summary}
+                      </p>
+
+                      <div className="pt-4 border-t flex items-center justify-between mt-auto">
+                        <div className="text-xs font-bold text-slate-400 uppercase flex items-center gap-1">
+                          <MapPin className="w-4 h-4" />{" "}
+                          {s.rules?.state || "All India"}
                         </div>
-                      </Link>
-                    </div>
-                  </article>
+
+                        <div className="h-10 w-10 rounded-xl bg-slate-50 flex items-center justify-center group-hover:bg-indigo-600 group-hover:text-white transition-all shadow-sm">
+                          <ArrowRight className="w-5 h-5 group-hover:translate-x-0.5 transition-transform" />
+                        </div>
+                      </div>
+                    </article>
+                  </Link>
                 ))}
               </div>
             )}
@@ -107,7 +112,7 @@ export default async function SchemesPage({
                       href={`/schemes?${urlParams.toString()}`}
                     >
                       <button
-                        className={`h-10 w-10 rounded-xl font-bold transition-colors ${page === pageNum ? "bg-indigo-600 text-white shadow-md" : "bg-white text-slate-600 border border-slate-200 hover:bg-slate-50"}`}
+                        className={`h-10 w-10 cursor-pointer rounded-xl font-bold transition-colors ${page === pageNum ? "bg-indigo-600 text-white shadow-md" : "bg-white text-slate-600 border border-slate-200 hover:bg-slate-50"}`}
                       >
                         {pageNum}
                       </button>

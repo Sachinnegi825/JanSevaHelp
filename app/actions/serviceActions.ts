@@ -53,7 +53,7 @@ export async function createService(data: Partial<IService>): Promise<IService> 
 export async function getAllServices(type?: 'scheme' | 'service'): Promise<IService[]> {
   await connectToDatabase();
   const query: StrictServiceQuery = type ? { type } : {};
-  const services = await Service.find(query).lean<LeanService[]>();
+  const services = await Service.find(query).sort({ introducedDate: -1, lastUpdated: -1 }).lean<LeanService[]>();
   return services.map(mapToIService);
 }
 
@@ -131,7 +131,7 @@ export async function getFilteredServices(params: {
 
   const total = await Service.countDocuments(query);
   const services = await Service.find(query)
-    .sort({ lastUpdated: -1 })
+    .sort({ introducedDate: -1, lastUpdated: -1 })
     .skip(skip)
     .limit(limit)
     .lean<LeanService[]>();

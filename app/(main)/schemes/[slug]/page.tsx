@@ -97,9 +97,21 @@ export default async function SchemeDetailPage({
           <p className="text-xl text-slate-600 leading-relaxed">
             {scheme.summary}
           </p>
-          <div className="flex items-center gap-2 mt-4 text-sm text-slate-500">
-            <Calendar className="h-4 w-4" />
-            Last updated: {scheme.lastUpdated ? new Date(scheme.lastUpdated).toLocaleDateString() : 'N/A'}
+          <div className="flex flex-wrap items-center gap-4 mt-4 text-sm text-slate-500">
+            <div className="flex items-center gap-2">
+              <Calendar className="h-4 w-4" />
+              Last updated: {scheme.lastUpdated ? new Date(scheme.lastUpdated).toLocaleDateString() : 'N/A'}
+            </div>
+            {scheme.introducedDate && (
+              <div className="flex items-center gap-2 px-3 py-1 bg-indigo-50 text-indigo-700 rounded-full font-bold">
+                <Calendar className="h-4 w-4" />
+                Introduced: {new Date(scheme.introducedDate).toLocaleDateString("en-IN", {
+                  day: "numeric",
+                  month: "long",
+                  year: "numeric",
+                })}
+              </div>
+            )}
           </div>
         </div>
 
@@ -176,7 +188,7 @@ export default async function SchemeDetailPage({
               <Accordion type="single" collapsible className="w-full">
                 {scheme.faqs.map((faq: FAQ, i: number) => (
                   <AccordionItem key={i} value={`item-${i}`}>
-                    <AccordionTrigger className="text-left font-semibold">
+                    <AccordionTrigger className="text-left cursor-pointer font-semibold">
                       {faq.question}
                     </AccordionTrigger>
                     <AccordionContent className="text-slate-600 leading-relaxed">

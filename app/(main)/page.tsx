@@ -24,7 +24,7 @@ export const metadata: Metadata = {
 
 export default function Home() {
   return (
-    <div className="w-full bg-slate-50 flex flex-col gap-16 pb-16">
+    <div className="w-full bg-slate-50 flex flex-col pb-16">
       <HeroSection />
       <LatestSlider /> {/* The Marquee */}
       <FeaturesGrid /> {/* The new Stats/Numbers */}

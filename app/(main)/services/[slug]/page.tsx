@@ -73,6 +73,7 @@ export default async function ServiceDetailPage({
     };
   }
 
+
   return (
     <>
       <script
@@ -107,14 +108,26 @@ export default async function ServiceDetailPage({
             {scheme.summary}
           </p>
 
-          <div className="flex items-center gap-2 mt-6 text-sm font-bold text-slate-400 uppercase tracking-wider">
-            <Calendar className="h-4 w-4" />
-            Last updated:{" "}
-            {scheme.lastUpdated ? new Date(scheme.lastUpdated).toLocaleDateString("en-IN", {
-              day: "numeric",
-              month: "long",
-              year: "numeric",
-            }) : 'N/A'}
+          <div className="flex flex-wrap items-center gap-6 mt-6 text-sm font-bold text-slate-400 uppercase tracking-wider">
+            <div className="flex items-center gap-2">
+              <Calendar className="h-4 w-4" />
+              Last updated:{" "}
+              {scheme.lastUpdated ? new Date(scheme.lastUpdated).toLocaleDateString("en-IN", {
+                day: "numeric",
+                month: "long",
+                year: "numeric",
+              }) : 'N/A'}
+            </div>
+            {scheme.introducedDate && (
+              <div className="flex items-center gap-2 px-3 py-1 bg-indigo-50 text-indigo-700 rounded-full">
+                <Calendar className="h-4 w-4" />
+                Introduced: {new Date(scheme.introducedDate).toLocaleDateString("en-IN", {
+                  day: "numeric",
+                  month: "long",
+                  year: "numeric",
+                })}
+              </div>
+            )}
           </div>
         </div>
 
@@ -166,13 +179,23 @@ export default async function ServiceDetailPage({
                 </h3>
                 <ul className="grid grid-cols-1 md:grid-cols-2 gap-4">
                   {scheme.documents.map((doc: string, i: number) => (
-                    <li
-                      key={i}
-                      className="bg-white border border-slate-200 p-4 rounded-2xl font-bold text-slate-700 shadow-sm"
-                    >
-                      {doc}
-                    </li>
-                  ))}
+  <li
+  key={i}
+  className="bg-white border border-slate-200 p-4 rounded-2xl font-bold text-slate-700 shadow-sm"
+>
+  {doc.split("|").map((part, idx) => (
+    <div
+      key={idx}
+      className={idx === 0 ? "font-semibold text-black" : "text-black font-normal flex items-end gap-2"}
+    >
+   
+      <span>{part}</span>
+    </div>
+  ))}
+</li>
+
+))}
+
                 </ul>
               </section>
             )}
@@ -187,36 +210,38 @@ export default async function ServiceDetailPage({
 
               <div className="bg-slate-50 border border-slate-200 rounded-[2rem] p-6 md:p-8 shadow-sm">
                 <div className="space-y-1">
-                  {scheme.steps.map((step: string, i: number) => {
-                    const isSeparator = step.trim() === "";
-                    const isBoldStep =
-                      i === 0 || scheme.steps[i - 1]?.trim() === "";
+                 {scheme.steps.map((step: string, i: number) => {
+  const cleanStep = step.replace(/\u200B/g, "").trim();
+  const isSeparator = cleanStep === "";
 
-                    return (
-                      <div key={i} className="group">
-                        {isSeparator ? (
-                          <div className="h-6 md:h-8" aria-hidden="true" />
-                        ) : (
-                          <div className="flex items-start gap-4 mb-3">
-                            {/* Dot only for normal steps */}
-                            {!isBoldStep && (
-                              <div className="mt-2.5 h-2 w-2 rounded-full bg-violet-300 shrink-0 group-hover:bg-violet-600 group-hover:scale-125 transition-all duration-300" />
-                            )}
+  const prevClean = scheme.steps[i - 1]?.replace(/\u200B/g, "").trim();
+  const isBoldStep = i === 0 || prevClean === "";
 
-                            <p
-                              className={`text-[1.1rem] leading-relaxed ${
-                                isBoldStep
-                                  ? "font-bold text-slate-900"
-                                  : "font-medium text-slate-700"
-                              }`}
-                            >
-                              {step}
-                            </p>
-                          </div>
-                        )}
-                      </div>
-                    );
-                  })}
+  return (
+    <div key={i} className="group">
+      {isSeparator ? (
+        <div className="h-6 md:h-8" aria-hidden="true" />
+      ) : (
+        <div className="flex items-start gap-4 mb-3">
+          {!isBoldStep && (
+            <div className="mt-2.5 h-2 w-2 rounded-full bg-violet-300 shrink-0 group-hover:bg-violet-600 group-hover:scale-125 transition-all duration-300" />
+          )}
+
+          <p
+            className={`text-[1.1rem] leading-relaxed ${
+              isBoldStep
+                ? "font-bold text-slate-900"
+                : "font-medium text-slate-700"
+            }`}
+          >
+            {step}
+          </p>
+        </div>
+      )}
+    </div>
+  );
+})}
+
                 </div>
               </div>
             </section>
@@ -235,7 +260,7 @@ export default async function ServiceDetailPage({
                     value={`item-${i}`}
                     className="border-b-slate-100 last:border-0"
                   >
-                    <AccordionTrigger className="text-left font-bold text-lg hover:text-indigo-600 py-4">
+                    <AccordionTrigger className="text-left cursor-pointer font-bold text-lg hover:text-indigo-600 py-4">
                       {faq.question}
                     </AccordionTrigger>
                     <AccordionContent className="text-slate-600 font-medium leading-relaxed pb-4 text-base">
@@ -266,23 +291,7 @@ export default async function ServiceDetailPage({
             </div>
           )}
 
-          {scheme?.otherLink && (
-            <div className="pt-8 pb-12">
-              <a
-                href={scheme.otherLink}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="block w-full md:w-auto"
-              >
-                <Button
-                  size="lg"
-                  className="w-full md:w-auto text-lg h-16 px-10 rounded-2xl bg-indigo-600 hover:bg-indigo-700 font-black shadow-xl shadow-indigo-600/20 transition-all hover:-translate-y-1"
-                >
-                  Visit Other Link <ExternalLink className="ml-3 h-6 w-6" />
-                </Button>
-              </a>
-            </div>
-          )}
+        
         </div>
       </div>
     </>

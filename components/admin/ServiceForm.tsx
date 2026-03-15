@@ -205,9 +205,15 @@ export default function ServiceForm({
         placeholder="Official Link"
         required
       />
-      <Input {...register("otherLink")} placeholder="Other Link" required />
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <Input {...register("otherLink")} placeholder="Other Link" required />
+        <div className="flex flex-col space-y-2">
+          <Input {...register("introducedDate")} type="date" />
+        </div>
+      </div>
 
       <Button
+
         type="submit"
         className="w-full h-14 bg-indigo-600 font-bold text-lg"
       >
