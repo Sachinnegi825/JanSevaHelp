@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ShieldCheck, Mail, ArrowRight } from "lucide-react";
+import { ShieldCheck, Mail, Instagram, Youtube } from "lucide-react";
 
 export default function Footer() {
   const currentYear = new Date().getFullYear();
@@ -24,6 +24,26 @@ export default function Footer() {
               Your trusted portal to discover government schemes, read
               step-by-step guides, and learn how to apply with confidence.
             </p>
+            <div className="flex items-center gap-4 mb-6">
+              <Link
+                href="https://www.instagram.com/jansevahelp_/"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="bg-slate-900 p-2 rounded-lg transition-all border border-slate-800 hover:border-pink-500/50 hover:bg-pink-600/10 group/insta"
+                aria-label="Instagram"
+              >
+                <Instagram className="h-5 w-5 text-pink-500 group-hover/insta:text-pink-400" />
+              </Link>
+              <Link
+                href="https://www.youtube.com/channel/UC7CxbxRBvK-I3HX_FEPt1gg"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="bg-slate-900 p-2 rounded-lg transition-all border border-slate-800 hover:border-red-500/50 hover:bg-red-600/10 group/yt"
+                aria-label="YouTube"
+              >
+                <Youtube className="h-5 w-5 text-red-600 group-hover/yt:text-red-500" />
+              </Link>
+            </div>
             <div className="flex items-center gap-2 text-sm text-slate-400">
               <span className="flex h-2 w-2 rounded-full bg-emerald-500"></span>
               Systems operational • Updated 2026
