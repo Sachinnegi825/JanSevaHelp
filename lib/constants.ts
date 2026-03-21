@@ -82,23 +82,19 @@ export const STATES = [
 ];
 
 export const CATEGORIES = [
-  "Agriculture & Farmers",
-  "Fisheries & Animal Husbandry",
-  "Education & School Meals",
-  "Healthcare & Insurance",
-  "Housing & Urban/Rural Development",
-  "Employment & Skill Development",
-  "Women & Child Welfare",
+  "Agriculture & Rural Livelihood",
+  "Education & Scholarships",
+  "Health & Medical Insurance",
+  "Employment & Skill Training",
+  "Women, Children & Senior Citizens",
   "Social Security & Pensions",
-  "Food & Nutrition Security",
-  "Finance & Loans", // ← Merged Banking + Microfinance + Loans
-  "Business & Startups",
-  "Energy & Renewable",
-  "Water & Sanitation",
-  "Property & Land Rights",
-  "Digital Services & Identity",
+  "Banking, Finance & Loans",
+  "Housing, Water & Sanitation",
+  "Food & Ration Services",
+  "Business, MSME & Startups",
+  "Energy & Infrastructure",
+  "Public Services & Identity",
 ];
-
 
 
 export function cleanHTML(html: string) {

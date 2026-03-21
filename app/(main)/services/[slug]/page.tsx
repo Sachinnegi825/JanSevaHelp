@@ -44,7 +44,7 @@ export default async function ServiceDetailPage({
 }) {
   const { slug } = await params;
   const scheme = await getServiceBySlug(slug);
-  
+
   if (!scheme) notFound();
 
   const jsonLdArticle = {
@@ -56,7 +56,6 @@ export default async function ServiceDetailPage({
     author: { "@type": "Organization", name: "JanSevaHelp" },
   };
 
-  // 2. FAQ Schema (Only if FAQs exist)
   let jsonLdFaq = null;
   if (scheme.faqs && scheme.faqs.length > 0) {
     jsonLdFaq = {
@@ -73,7 +72,6 @@ export default async function ServiceDetailPage({
     };
   }
 
-
   return (
     <>
       <script
@@ -86,42 +84,52 @@ export default async function ServiceDetailPage({
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLdFaq) }}
         />
       )}
-      <div className="container mx-auto px-4 py-12 max-w-4xl">
-        <div className="mb-10">
+
+      <div className="container mx-auto px-4 sm:px-6 py-8 sm:py-12 max-w-4xl">
+        
+        {/* HEADER */}
+        <div className="mb-8 sm:mb-10">
           <div className="flex flex-wrap gap-2 mb-4">
-            <Badge className="bg-indigo-100 text-indigo-700 hover:bg-indigo-200 capitalize text-xs font-black tracking-widest px-3 py-1">
+            <Badge className="bg-indigo-100 text-indigo-700 capitalize text-[10px] sm:text-xs font-black tracking-widest px-2 sm:px-3 py-1">
               {scheme.type}
             </Badge>
-            <Badge className="bg-emerald-100 text-emerald-700 hover:bg-emerald-200 capitalize text-xs font-black tracking-widest px-3 py-1">
+
+            <Badge className="bg-emerald-100 text-emerald-700 capitalize text-[10px] sm:text-xs font-black tracking-widest px-2 sm:px-3 py-1">
               {scheme.category}
             </Badge>
-            <Badge className="bg-slate-100 text-slate-700 hover:bg-slate-200 capitalize text-xs font-black tracking-widest px-3 py-1 flex items-center gap-1">
-              <MapPin className="w-3 h-3" />{" "}
+
+            <Badge className="bg-slate-100 text-slate-700 capitalize text-[10px] sm:text-xs font-black tracking-widest px-2 sm:px-3 py-1 flex items-center gap-1">
+              <MapPin className="w-3 h-3" />
               {scheme.rules?.state || "All India"}
             </Badge>
           </div>
 
-          <h1 className="text-4xl md:text-5xl font-black text-slate-900 mb-6 tracking-tight leading-tight">
+          <h1 className="text-2xl sm:text-3xl md:text-5xl font-black text-slate-900 mb-4 sm:mb-6 tracking-tight leading-tight">
             {scheme.name}
           </h1>
-          <p className="text-xl text-slate-600 font-medium leading-relaxed">
+
+          <p className="text-base sm:text-lg md:text-xl text-slate-600 font-medium leading-relaxed">
             {scheme.summary}
           </p>
 
-          <div className="flex flex-wrap items-center gap-6 mt-6 text-sm font-bold text-slate-400 uppercase tracking-wider">
+          <div className="flex flex-wrap items-center gap-3 sm:gap-6 mt-4 sm:mt-6 text-xs sm:text-sm font-bold text-slate-400 uppercase tracking-wider">
             <div className="flex items-center gap-2">
               <Calendar className="h-4 w-4" />
-              Last updated:{" "}
-              {scheme.lastUpdated ? new Date(scheme.lastUpdated).toLocaleDateString("en-IN", {
-                day: "numeric",
-                month: "long",
-                year: "numeric",
-              }) : 'N/A'}
+              Last updated:
+              {scheme.lastUpdated
+                ? new Date(scheme.lastUpdated).toLocaleDateString("en-IN", {
+                    day: "numeric",
+                    month: "long",
+                    year: "numeric",
+                  })
+                : "N/A"}
             </div>
+
             {scheme.introducedDate && (
-              <div className="flex items-center gap-2 px-3 py-1 bg-indigo-50 text-indigo-700 rounded-full">
+              <div className="flex items-center gap-2 px-2 sm:px-3 py-1 bg-indigo-50 text-indigo-700 rounded-full">
                 <Calendar className="h-4 w-4" />
-                Introduced: {new Date(scheme.introducedDate).toLocaleDateString("en-IN", {
+                Introduced:
+                {new Date(scheme.introducedDate).toLocaleDateString("en-IN", {
                   day: "numeric",
                   month: "long",
                   year: "numeric",
@@ -131,21 +139,24 @@ export default async function ServiceDetailPage({
           </div>
         </div>
 
+        {/* IMAGE */}
         {scheme.imageUrl && (
           <img
             src={scheme.imageUrl}
             alt={scheme.name}
-            className="w-full h-64 md:h-96 object-fill rounded-[2rem] border border-slate-100 shadow-xl mb-12"
+            className="w-full h-48 sm:h-64 md:h-96 object-fill rounded-2xl sm:rounded-[2rem] border border-slate-100 shadow-xl mb-8 sm:mb-12"
           />
         )}
 
-        <div className="prose prose-lg max-w-none text-slate-700 space-y-12">
+        {/* CONTENT */}
+        <div className="prose prose-sm sm:prose lg:prose-lg max-w-none text-slate-700 space-y-8 sm:space-y-12">
+
           {scheme.description && (
             <section>
-              <h2 className="text-2xl font-black text-slate-900 mb-4">
+              <h2 className="text-xl sm:text-2xl font-black text-slate-900 mb-3 sm:mb-4">
                 Overview
               </h2>
-              <div className="whitespace-pre-line leading-relaxed text-lg">
+              <div className="whitespace-pre-line leading-relaxed text-sm sm:text-lg">
                 {scheme.description}
               </div>
             </section>
@@ -154,13 +165,13 @@ export default async function ServiceDetailPage({
           {scheme.eligibility &&
             scheme.eligibility.length > 0 &&
             scheme.eligibility[0] !== "" && (
-              <Card className="bg-emerald-50 border-emerald-100 shadow-none rounded-3xl">
-                <CardContent className="pt-8 pb-8 px-6 md:px-8">
-                  <h3 className="text-xl font-black text-emerald-900 flex items-center gap-3 mb-6">
-                    <CheckCircle className="h-7 w-7 text-emerald-600" /> Who is
-                    Eligible?
+              <Card className="bg-emerald-50 border-emerald-100 shadow-none rounded-2xl sm:rounded-3xl">
+                <CardContent className="pt-5 sm:pt-8 pb-6 sm:pb-8 px-4 sm:px-6 md:px-8">
+                  <h3 className="text-lg sm:text-xl font-black text-emerald-900 flex items-center gap-2 sm:gap-3 mb-4 sm:mb-6">
+                    <CheckCircle className="h-5 w-5 sm:h-7 sm:w-7 text-emerald-600" />
+                    Who is Eligible?
                   </h3>
-                  <ul className="list-disc pl-5 space-y-3 font-medium text-emerald-900/80">
+                  <ul className="list-disc pl-5 space-y-2 sm:space-y-3 font-medium text-emerald-900/80 text-sm sm:text-base">
                     {scheme.eligibility.map((item: string, i: number) => (
                       <li key={i}>{item}</li>
                     ))}
@@ -173,97 +184,96 @@ export default async function ServiceDetailPage({
             scheme.documents.length > 0 &&
             scheme.documents[0] !== "" && (
               <section>
-                <h3 className="text-xl font-black text-slate-900 flex items-center gap-3 mb-6">
-                  <FileText className="h-7 w-7 text-blue-600" /> Documents
-                  Required
+                <h3 className="text-lg sm:text-xl font-black text-slate-900 flex items-center gap-2 sm:gap-3 mb-4 sm:mb-6">
+                  <FileText className="h-5 w-5 sm:h-7 sm:w-7 text-blue-600" />
+                  Documents Required
                 </h3>
-                <ul className="grid grid-cols-1 md:grid-cols-2 gap-4">
+
+                <ul className="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4">
                   {scheme.documents.map((doc: string, i: number) => (
-  <li
-  key={i}
-  className="bg-white border border-slate-200 p-4 rounded-2xl font-bold text-slate-700 shadow-sm"
->
-  {doc.split("|").map((part, idx) => (
-    <div
-      key={idx}
-      className={idx === 0 ? "font-semibold text-black" : "text-black font-normal flex items-end gap-2"}
-    >
-   
-      <span>{part}</span>
-    </div>
-  ))}
-</li>
-
-))}
-
+                    <li
+                      key={i}
+                      className="bg-white border border-slate-200 p-3 sm:p-4 rounded-xl sm:rounded-2xl font-bold text-slate-700 shadow-sm"
+                    >
+                      {doc.split("|").map((part, idx) => (
+                        <div
+                          key={idx}
+                          className={
+                            idx === 0
+                              ? "font-semibold text-black text-sm sm:text-base"
+                              : "text-black font-normal text-sm sm:text-base"
+                          }
+                        >
+                          {part}
+                        </div>
+                      ))}
+                    </li>
+                  ))}
                 </ul>
               </section>
             )}
 
-          {/* STEPS & PROCESS SECTION */}
+          {/* STEPS */}
           {scheme.steps && scheme.steps.length > 0 && (
             <section>
-              <h3 className="text-2xl font-black text-slate-900 flex items-center gap-3 mb-6">
-                <ListChecks className="h-7 w-7 text-violet-600" /> Process &
-                Guidelines
+              <h3 className="text-xl sm:text-2xl font-black text-slate-900 flex items-center gap-2 sm:gap-3 mb-4 sm:mb-6">
+                <ListChecks className="h-5 w-5 sm:h-7 sm:w-7 text-violet-600" />
+                Process & Guidelines
               </h3>
 
-              <div className="bg-slate-50 border border-slate-200 rounded-[2rem] p-6 md:p-8 shadow-sm">
+              <div className="bg-slate-50 border border-slate-200 rounded-2xl sm:rounded-[2rem] p-4 sm:p-6 md:p-8 shadow-sm">
                 <div className="space-y-1">
-                 {scheme.steps.map((step: string, i: number) => {
-  const cleanStep = step.replace(/\u200B/g, "").trim();
-  const isSeparator = cleanStep === "";
+                  {scheme.steps.map((step: string, i: number) => {
+                    const cleanStep = step.replace(/\u200B/g, "").trim();
+                    const isSeparator = cleanStep === "";
 
-  const prevClean = scheme.steps[i - 1]?.replace(/\u200B/g, "").trim();
-  const isBoldStep = i === 0 || prevClean === "";
+                    const prevClean =
+                      scheme.steps[i - 1]?.replace(/\u200B/g, "").trim();
+                    const isBoldStep = i === 0 || prevClean === "";
 
-  return (
-    <div key={i} className="group">
-      {isSeparator ? (
-        <div className="h-6 md:h-8" aria-hidden="true" />
-      ) : (
-        <div className="flex items-start gap-4 mb-3">
-          {!isBoldStep && (
-            <div className="mt-2.5 h-2 w-2 rounded-full bg-violet-300 shrink-0 group-hover:bg-violet-600 group-hover:scale-125 transition-all duration-300" />
-          )}
-
-          <p
-            className={`text-[1.1rem] leading-relaxed ${
-              isBoldStep
-                ? "font-bold text-slate-900"
-                : "font-medium text-slate-700"
-            }`}
-          >
-            {step}
-          </p>
-        </div>
-      )}
-    </div>
-  );
-})}
-
+                    return (
+                      <div key={i}>
+                        {isSeparator ? (
+                          <div className="h-4 sm:h-6 md:h-8" />
+                        ) : (
+                          <div className="flex items-start gap-3 sm:gap-4 mb-2 sm:mb-3">
+                            {!isBoldStep && (
+                              <div className="mt-2 h-2 w-2 rounded-full bg-violet-300 shrink-0" />
+                            )}
+                            <p
+                              className={`leading-relaxed text-sm sm:text-[1.05rem] ${
+                                isBoldStep
+                                  ? "font-bold text-slate-900"
+                                  : "font-medium text-slate-700"
+                              }`}
+                            >
+                              {step}
+                            </p>
+                          </div>
+                        )}
+                      </div>
+                    );
+                  })}
                 </div>
               </div>
             </section>
           )}
 
+          {/* FAQ */}
           {scheme.faqs && scheme.faqs.length > 0 && (
-            <section className="bg-white border border-slate-200 rounded-3xl p-6 md:p-8 shadow-sm">
-              <h3 className="text-xl font-black text-slate-900 flex items-center gap-3 mb-8">
-                <HelpCircle className="h-7 w-7 text-orange-500" /> Frequently
-                Asked Questions
+            <section className="bg-white border border-slate-200 rounded-2xl sm:rounded-3xl p-4 sm:p-6 md:p-8 shadow-sm">
+              <h3 className="text-lg sm:text-xl font-black text-slate-900 flex items-center gap-2 sm:gap-3 mb-6 sm:mb-8">
+                <HelpCircle className="h-5 w-5 sm:h-7 sm:w-7 text-orange-500" />
+                Frequently Asked Questions
               </h3>
+
               <Accordion type="single" collapsible className="w-full">
                 {scheme.faqs.map((faq: FAQ, i: number) => (
-                  <AccordionItem
-                    key={i}
-                    value={`item-${i}`}
-                    className="border-b-slate-100 last:border-0"
-                  >
-                    <AccordionTrigger className="text-left cursor-pointer font-bold text-lg hover:text-indigo-600 py-4">
+                  <AccordionItem key={i} value={`item-${i}`}>
+                    <AccordionTrigger className="text-left font-bold text-sm sm:text-lg py-3 sm:py-4">
                       {faq.question}
                     </AccordionTrigger>
-                    <AccordionContent className="text-slate-600 font-medium leading-relaxed pb-4 text-base">
+                    <AccordionContent className="text-slate-600 font-medium text-sm sm:text-base pb-3 sm:pb-4">
                       {faq.answer}
                     </AccordionContent>
                   </AccordionItem>
@@ -272,26 +282,24 @@ export default async function ServiceDetailPage({
             </section>
           )}
 
+          {/* CTA */}
           {scheme.officialLink && (
-            <div className="pt-8 pb-12">
+            <div className="pt-6 sm:pt-8 flex justify-center md:justify-start">
               <a
                 href={scheme.officialLink}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="block w-full md:w-auto"
+                className="w-full sm:w-auto"
               >
-                <Button
-                  size="lg"
-                  className="w-full md:w-auto text-lg h-16 px-10 rounded-2xl bg-indigo-600 hover:bg-indigo-700 font-black shadow-xl shadow-indigo-600/20 transition-all hover:-translate-y-1"
-                >
-                  Visit Official Government Website{" "}
-                  <ExternalLink className="ml-3 h-6 w-6" />
+                <Button className="w-full sm:w-auto text-base sm:text-lg h-12 sm:h-14 px-6 sm:px-8 rounded-xl sm:rounded-2xl bg-indigo-600 hover:bg-indigo-700 flex items-center justify-center">
+                  <span className="truncate">
+                    Visit Official Government Website
+                  </span>
+                  <ExternalLink className="ml-2 h-4 w-4 sm:h-5 sm:w-5 shrink-0" />
                 </Button>
               </a>
             </div>
           )}
-
-        
         </div>
       </div>
     </>

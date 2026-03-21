@@ -20,7 +20,7 @@ import {
 import { Button } from "@/components/ui/button";
 import { IService, FAQ } from "@/lib/types";
 
-// 1. DYNAMIC SEO METADATA
+// SEO
 export async function generateMetadata({
   params,
 }: {
@@ -44,7 +44,7 @@ export default async function SchemeDetailPage({
 }) {
   const { slug } = await params;
   const scheme = await getServiceBySlug(slug);
-  
+
   if (!scheme) notFound();
 
   const jsonLdArticle = {
@@ -56,7 +56,6 @@ export default async function SchemeDetailPage({
     author: { "@type": "Organization", name: "JanSevaHelp" },
   };
 
-  // 2. FAQ Schema (Only if FAQs exist)
   let jsonLdFaq = null;
   if (scheme.faqs && scheme.faqs.length > 0) {
     jsonLdFaq = {
@@ -85,59 +84,68 @@ export default async function SchemeDetailPage({
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLdFaq) }}
         />
       )}
-      <div className="container mx-auto px-4 py-12 max-w-4xl">
-        {/* Header */}
-        <div className="mb-8">
-          <Badge className="mb-4 bg-indigo-100 text-indigo-700 hover:bg-indigo-200 capitalize text-sm px-3 py-1">
+
+      <div className="container mx-auto px-4 sm:px-6 py-8 sm:py-12 max-w-4xl">
+        
+        {/* HEADER */}
+        <div className="mb-6 sm:mb-8">
+          <Badge className="mb-3 sm:mb-4 bg-indigo-100 text-indigo-700 capitalize text-xs sm:text-sm px-3 py-1">
             {scheme.category}
           </Badge>
-          <h1 className="text-4xl md:text-5xl font-extrabold text-slate-900 mb-6">
+
+          <h1 className="text-2xl sm:text-3xl md:text-5xl font-extrabold text-slate-900 mb-4 sm:mb-6 leading-tight">
             {scheme.name}
           </h1>
-          <p className="text-xl text-slate-600 leading-relaxed">
+
+          <p className="text-base sm:text-lg md:text-xl text-slate-600 leading-relaxed">
             {scheme.summary}
           </p>
-          <div className="flex flex-wrap items-center gap-4 mt-4 text-sm text-slate-500">
-            
-            {scheme?.introducedDate && (
-              <div className="flex items-center gap-2 px-3 py-1 bg-indigo-50 text-indigo-700 rounded-full font-bold">
-                <Calendar className="h-4 w-4" />
-               Last Updated: {new Date(scheme.introducedDate).toLocaleDateString("en-IN", {
-  day: "numeric",
-  month: "long",
-  year: "numeric",
-  timeZone: "Asia/Kolkata"
-})}
-              </div>
-            )}
-          </div>
+
+          {scheme?.introducedDate && (
+            <div className="mt-4 inline-flex items-center gap-2 px-3 py-1 bg-indigo-50 text-indigo-700 rounded-full text-xs sm:text-sm font-semibold">
+              <Calendar className="h-4 w-4" />
+              Last Updated:{" "}
+              {new Date(scheme.introducedDate).toLocaleDateString("en-IN", {
+                day: "numeric",
+                month: "long",
+                year: "numeric",
+                timeZone: "Asia/Kolkata",
+              })}
+            </div>
+          )}
         </div>
 
-        {/* Hero Image */}
+        {/* IMAGE */}
         {scheme.imageUrl && (
           <img
             src={scheme.imageUrl}
             alt={scheme.name}
-            className="w-full h-64 md:h-96 object-fill rounded-3xl shadow-lg mb-10"
+            className="w-full h-48 sm:h-64 md:h-96 object-cover rounded-2xl sm:rounded-3xl shadow-md mb-8 sm:mb-10"
           />
         )}
 
-        {/* Main Content */}
-        <div className="prose prose-lg max-w-none text-slate-700 space-y-10">
+        {/* CONTENT */}
+        <div className="prose prose-sm sm:prose lg:prose-lg max-w-none text-slate-700 space-y-8 sm:space-y-10">
+          
+          {/* OVERVIEW */}
           <section>
-            <h2 className="text-2xl font-bold text-slate-900">Overview</h2>
-            <div className="whitespace-pre-line leading-relaxed">
+            <h2 className="text-xl sm:text-2xl font-bold text-slate-900">
+              Overview
+            </h2>
+            <div className="whitespace-pre-line leading-relaxed text-sm sm:text-base">
               {scheme.description}
             </div>
           </section>
 
-          {/* Eligibility */}
+          {/* ELIGIBILITY */}
           <Card className="bg-emerald-50 border-emerald-100 shadow-none">
-            <CardContent className="pt-6">
-              <h3 className="text-xl font-bold text-emerald-900 flex items-center gap-2 mb-4">
-                <CheckCircle className="h-6 w-6" /> Who is Eligible?
+            <CardContent className="pt-4 sm:pt-6">
+              <h3 className="text-lg sm:text-xl font-bold text-emerald-900 flex items-center gap-2 mb-3 sm:mb-4">
+                <CheckCircle className="h-5 w-5 sm:h-6 sm:w-6" />
+                Who is Eligible?
               </h3>
-              <ul className="list-disc pl-5 space-y-2">
+
+              <ul className="list-disc pl-5 space-y-1 sm:space-y-2 text-sm sm:text-base">
                 {scheme.eligibility.map((item: string, i: number) => (
                   <li key={i}>{item}</li>
                 ))}
@@ -145,51 +153,59 @@ export default async function SchemeDetailPage({
             </CardContent>
           </Card>
 
-          {/* Documents */}
+          {/* DOCUMENTS */}
           <section>
-            <h3 className="text-xl font-bold text-slate-900 flex items-center gap-2 mb-4">
-              <FileText className="h-6 w-6 text-blue-600" /> Documents Required
+            <h3 className="text-lg sm:text-xl font-bold text-slate-900 flex items-center gap-2 mb-3 sm:mb-4">
+              <FileText className="h-5 w-5 sm:h-6 sm:w-6 text-blue-600" />
+              Documents Required
             </h3>
-            <ul className="grid grid-cols-1 md:grid-cols-2 gap-3">
+
+            <ul className="grid grid-cols-1 sm:grid-cols-2 gap-2 sm:gap-3">
               {scheme.documents.map((doc: string, i: number) => (
-                <li key={i} className="bg-slate-100 p-3 rounded-lg font-medium">
+                <li
+                  key={i}
+                  className="bg-slate-100 p-2 sm:p-3 rounded-lg text-sm sm:text-base font-medium"
+                >
                   {doc}
                 </li>
               ))}
             </ul>
           </section>
 
-          {/* Steps */}
+          {/* STEPS */}
           <section>
-            <h3 className="text-xl font-bold text-slate-900 flex items-center gap-2 mb-4">
-              <ListChecks className="h-6 w-6 text-violet-600" /> How to Apply
+            <h3 className="text-lg sm:text-xl font-bold text-slate-900 flex items-center gap-2 mb-3 sm:mb-4">
+              <ListChecks className="h-5 w-5 sm:h-6 sm:w-6 text-violet-600" />
+              How to Apply
             </h3>
-            <ol className="space-y-4">
+
+            <ol className="space-y-3 sm:space-y-4">
               {scheme.steps.map((step: string, i: number) => (
-                <li key={i} className="flex gap-4">
-                  <span className="bg-indigo-600 text-white rounded-full w-8 h-8 flex items-center justify-center shrink-0 font-bold">
+                <li key={i} className="flex gap-3 sm:gap-4">
+                  <span className="bg-indigo-600 text-white rounded-full w-7 h-7 sm:w-8 sm:h-8 flex items-center justify-center shrink-0 text-xs sm:text-sm font-bold">
                     {i + 1}
                   </span>
-                  <span className="pt-1">{step}</span>
+                  <span className="text-sm sm:text-base">{step}</span>
                 </li>
               ))}
             </ol>
           </section>
 
-          {/* FAQs */}
+          {/* FAQ */}
           {scheme.faqs && scheme.faqs.length > 0 && (
-            <section className="bg-white border rounded-2xl p-6">
-              <h3 className="text-xl font-bold text-slate-900 flex items-center gap-2 mb-6">
-                <HelpCircle className="h-6 w-6 text-orange-600" /> Frequently
-                Asked Questions
+            <section className="bg-white border rounded-xl sm:rounded-2xl p-4 sm:p-6">
+              <h3 className="text-lg sm:text-xl font-bold text-slate-900 flex items-center gap-2 mb-4 sm:mb-6">
+                <HelpCircle className="h-5 w-5 sm:h-6 sm:w-6 text-orange-600" />
+                FAQs
               </h3>
+
               <Accordion type="single" collapsible className="w-full">
                 {scheme.faqs.map((faq: FAQ, i: number) => (
                   <AccordionItem key={i} value={`item-${i}`}>
-                    <AccordionTrigger className="text-left cursor-pointer font-semibold">
+                    <AccordionTrigger className="text-left text-sm sm:text-base font-semibold">
                       {faq.question}
                     </AccordionTrigger>
-                    <AccordionContent className="text-slate-600 leading-relaxed">
+                    <AccordionContent className="text-slate-600 text-sm sm:text-base">
                       {faq.answer}
                     </AccordionContent>
                   </AccordionItem>
@@ -199,18 +215,21 @@ export default async function SchemeDetailPage({
           )}
 
           {/* CTA */}
-          <div className="pt-8">
+          <div className="pt-6 sm:pt-8 flex justify-center md:justify-start">
             <a
               href={scheme.officialLink}
               target="_blank"
               rel="noopener noreferrer"
+              className="w-full sm:w-auto"
             >
               <Button
                 size="lg"
-                className="w-full md:w-auto text-lg h-14 px-8 rounded-2xl bg-indigo-600 hover:bg-indigo-700"
+                className="w-full sm:w-auto text-base sm:text-lg h-12 sm:h-14 px-6 sm:px-8 rounded-xl sm:rounded-2xl bg-indigo-600 hover:bg-indigo-700 flex items-center justify-center"
               >
-                Visit Official Government Website{" "}
-                <ExternalLink className="ml-2 h-5 w-5" />
+                <span className="truncate">
+                  Visit Official Government Website
+                </span>
+                <ExternalLink className="ml-2 h-4 w-4 sm:h-5 sm:w-5 shrink-0" />
               </Button>
             </a>
           </div>
