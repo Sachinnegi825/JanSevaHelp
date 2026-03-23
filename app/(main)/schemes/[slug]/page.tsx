@@ -185,13 +185,15 @@ export default async function SchemeDetailPage({
                   <span className="bg-indigo-600 text-white rounded-full w-7 h-7 sm:w-8 sm:h-8 flex items-center justify-center shrink-0 text-xs sm:text-sm font-bold">
                     {i + 1}
                   </span>
-                  <span className="text-sm sm:text-base">{step}</span>
+                  <span className="text-sm sm:text-base whitespace-pre-line">{step.replace(/\\n/g, '\n')}
+</span>
                 </li>
               ))}
             </ol>
           </section>
 
           {/* FAQ */}
+
           {scheme.faqs && scheme.faqs.length > 0 && (
             <section className="bg-white border rounded-xl sm:rounded-2xl p-4 sm:p-6">
               <h3 className="text-lg sm:text-xl font-bold text-slate-900 flex items-center gap-2 mb-4 sm:mb-6">
