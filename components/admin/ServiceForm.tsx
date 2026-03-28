@@ -64,6 +64,8 @@ export default function ServiceForm({
   const onSubmit = async (data: Partial<ServiceFormValues>) => {
     const { ageMin, incomeMax, occupation, state, ...baseData } = data;
 
+    console.log("steps",data?.steps)
+
     const formattedData: Partial<IService> = {
       ...baseData,
       imageUrl: imageBase64,
@@ -75,10 +77,10 @@ export default function ServiceForm({
         typeof data.documents === "string"
           ? data.documents.split("\n").filter(Boolean)
           : [],
-      steps:
-        typeof data.steps === "string" 
-          ? data.steps.split("\n").filter(Boolean) 
-          : [],
+     steps:
+  typeof data.steps === "string"
+    ? data.steps.split("\n").map(line => line.trim())
+    : [],
       rules: {
         occupation: data.occupation,
         incomeMax: Number(data.incomeMax || 0),
