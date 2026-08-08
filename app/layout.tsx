@@ -2,7 +2,11 @@ import { Metadata } from "next";
 import Script from "next/script";
 import { Analytics } from "@vercel/analytics/next";
 import { SpeedInsights } from "@vercel/speed-insights/next";
+import { Inter } from "next/font/google";
+import AIChatWidget from "@/components/AIChatWidget";
 import "./globals.css";
+
+const inter = Inter({ subsets: ["latin"], variable: "--font-sans" });
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://www.jansevahelp.com"),
@@ -47,11 +51,24 @@ export default function RootLayout({
 }: {
   children: React.ReactNode;
 }) {
+  const orgJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    "name": "JanSevaHelp",
+    "url": "https://www.jansevahelp.com",
+    "logo": "https://www.jansevahelp.com/apple-touch-icon.png",
+    "description": "Your trusted platform for Indian government schemes, financial benefits, application procedures, and essential public services."
+  };
+
   return (
-    <html lang="en">
+    <html lang="en" className={`scroll-smooth ${inter.variable}`}>
       <head>
         <link rel="preconnect" href="https://www.googletagmanager.com" />
         <link rel="preconnect" href="https://www.google-analytics.com" />
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(orgJsonLd) }}
+        />
       </head>
       <body className="min-h-screen bg-slate-50 flex flex-col font-sans">
         {/* Google Analytics */}
@@ -68,8 +85,9 @@ export default function RootLayout({
           `}
         </Script>
         <main className="flex-grow">{children}</main>
+        <AIChatWidget />
         <Analytics />
-        <SpeedInsights />{" "}
+        <SpeedInsights />
       </body>
     </html>
   );

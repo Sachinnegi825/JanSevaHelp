@@ -8,22 +8,23 @@ export const metadata: Metadata = {
 
 export default function PrivacyPolicyPage() {
   return (
-    <div className="min-h-screen bg-slate-50 py-16 px-4">
-      <div className="container mx-auto max-w-4xl">
-        <div className="mb-12 p-8 md:p-10 bg-slate-900 text-white rounded-[2rem] border border-slate-800 shadow-xl text-center">
-          <p className="text-indigo-400 font-black text-xs uppercase tracking-[0.2em] mb-3">
-            Your Privacy Matters
-          </p>
-          <h2 className="text-xl md:text-2xl font-bold">
-            We do not store your Aadhaar, PAN, or sensitive personal data.
-          </h2>
-        </div>
-
-        <div className="bg-white p-10 md:p-12 rounded-[2.5rem] border border-slate-200 shadow-sm prose prose-slate max-w-none text-slate-700">
-          <h1 className="text-4xl font-black text-slate-900 mb-8">
-            Privacy Policy
+    <div className="min-h-screen bg-slate-50">
+      {/* Premium Page Header */}
+      <div className="bg-gradient-to-br from-slate-900 via-indigo-950 to-slate-900 pt-16 pb-32 relative overflow-hidden">
+        <div className="absolute inset-0 opacity-[0.05]" style={{ backgroundImage: 'radial-gradient(circle, #818cf8 1px, transparent 1px)', backgroundSize: '32px 32px' }} />
+        <div className="container mx-auto px-4 max-w-3xl text-center relative z-10">
+          <p className="text-indigo-400 text-xs font-bold uppercase tracking-widest mb-3">Your Privacy Matters</p>
+          <h1 className="text-4xl md:text-5xl font-black text-white tracking-tight mb-4 leading-tight">
+            Privacy <span className="text-transparent bg-clip-text bg-gradient-to-r from-indigo-400 to-violet-400">Policy</span>
           </h1>
+          <p className="text-lg text-slate-400 font-medium">
+            We do not store your Aadhaar, PAN, or sensitive personal data.
+          </p>
+        </div>
+      </div>
 
+      <div className="container mx-auto px-4 max-w-4xl -mt-20 relative z-20 pb-20">
+        <div className="bg-white p-10 md:p-12 rounded-[2rem] border border-slate-100 shadow-2xl shadow-slate-200/50 prose prose-slate max-w-none text-slate-700">
           <h3 className=" mt-4 font-bold text-slate-900">
             Information Collection
           </h3>

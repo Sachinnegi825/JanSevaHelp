@@ -20,6 +20,7 @@ import {
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { IService, FAQ } from "@/lib/types";
+import SimplifyButton from "@/components/SimplifyButton";
 
 export async function generateMetadata({
   params,
@@ -31,9 +32,20 @@ export async function generateMetadata({
   if (!scheme) return { title: "Not Found" };
 
   return {
-    title: `${scheme.name} | JanSevaHelp`,
+    title: `${scheme.name} - Online Application & Details | JanSevaHelp`,
     description: scheme.summary,
-    alternates: { canonical: `https://jansevahelp.com/services/${slug}` },
+    alternates: { canonical: `https://www.jansevahelp.com/services/${slug}` },
+    openGraph: {
+      title: `${scheme.name} | JanSevaHelp`,
+      description: scheme.summary,
+      url: `https://www.jansevahelp.com/services/${slug}`,
+      type: "article",
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: `${scheme.name} | JanSevaHelp`,
+      description: scheme.summary,
+    },
   };
 }
 
@@ -111,6 +123,16 @@ export default async function ServiceDetailPage({
           <p className="text-base sm:text-lg md:text-xl text-slate-600 font-medium leading-relaxed">
             {scheme.summary}
           </p>
+
+          {/* AI Simplify Button */}
+          <div className="mt-5">
+            <SimplifyButton
+              name={scheme.name}
+              description={scheme.description}
+              eligibility={scheme.eligibility}
+              steps={scheme.steps}
+            />
+          </div>
 
           <div className="flex flex-wrap items-center gap-3 sm:gap-6 mt-4 sm:mt-6 text-xs sm:text-sm font-bold text-slate-400 uppercase tracking-wider">
             <div className="flex items-center gap-2">

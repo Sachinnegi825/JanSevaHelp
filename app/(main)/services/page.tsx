@@ -29,23 +29,26 @@ export default async function AllServicesPage({
   });
 
   return (
-    <div className="min-h-screen bg-slate-50 py-12">
-      <div className="container mx-auto px-4 max-w-7xl">
-        <div className="mb-10 text-center max-w-2xl mx-auto">
-          <h1 className="text-3xl md:text-4xl font-black text-slate-900 mb-3 tracking-tight">
-            Find Your <span className="text-indigo-600">Perfect Service</span>
+    <div className="min-h-screen bg-slate-50">
+      {/* Page header banner */}
+      <div className="bg-gradient-to-br from-slate-900 via-emerald-950 to-slate-900 pt-14 pb-16 relative overflow-hidden">
+        <div className="absolute inset-0 opacity-[0.05]" style={{ backgroundImage: 'radial-gradient(circle, #34d399 1px, transparent 1px)', backgroundSize: '32px 32px' }} />
+        <div className="container mx-auto px-4 max-w-3xl text-center relative z-10">
+          <p className="text-emerald-400 text-xs font-bold uppercase tracking-widest mb-3">Services Directory</p>
+          <h1 className="text-3xl md:text-5xl font-black text-white mb-4 tracking-tight">
+            All <span className="text-transparent bg-clip-text bg-gradient-to-r from-emerald-400 to-teal-400">Public Services</span>
           </h1>
-          <p className="text-slate-500 font-medium md:text-lg mb-8">
-            Browse active government schemes, forms, and essential services.
+          <p className="text-slate-400 font-medium md:text-lg mb-8">
+            Browse active government forms, portals, and essential services.
           </p>
           <SearchInput placeholder="Search services by name, category, or keywords..." />
         </div>
+      </div>
 
+      <div className="container mx-auto px-4 max-w-7xl py-10">
         <div className="flex flex-col md:flex-row gap-8 items-start">
-          <aside className="w-full md:w-64 md:sticky top-24 space-y-6">
-            <div className="bg-white p-6 rounded-3xl border border-slate-200 shadow-sm">
-              <FormFilters />
-            </div>
+          <aside className="w-full md:w-64 md:sticky top-24 space-y-6 shrink-0">
+            <FormFilters />
           </aside>
 
           {/* MAIN CONTENT */}

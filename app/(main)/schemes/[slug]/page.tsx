@@ -19,6 +19,7 @@ import {
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { IService, FAQ } from "@/lib/types";
+import SimplifyButton from "@/components/SimplifyButton";
 
 // SEO
 export async function generateMetadata({
@@ -31,9 +32,20 @@ export async function generateMetadata({
   if (!scheme) return { title: "Not Found" };
 
   return {
-    title: `${scheme.name} | JanSevaHelp`,
+    title: `${scheme.name} - Eligibility & Application Process | JanSevaHelp`,
     description: scheme.summary,
-    alternates: { canonical: `https://jansevahelp.com/schemes/${slug}` },
+    alternates: { canonical: `https://www.jansevahelp.com/schemes/${slug}` },
+    openGraph: {
+      title: `${scheme.name} | JanSevaHelp`,
+      description: scheme.summary,
+      url: `https://www.jansevahelp.com/schemes/${slug}`,
+      type: "article",
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: `${scheme.name} | JanSevaHelp`,
+      description: scheme.summary,
+    },
   };
 }
 
@@ -100,6 +112,16 @@ export default async function SchemeDetailPage({
           <p className="text-base sm:text-lg md:text-xl text-slate-600 leading-relaxed">
             {scheme.summary}
           </p>
+
+          {/* AI Simplify Button */}
+          <div className="mt-5">
+            <SimplifyButton
+              name={scheme.name}
+              description={scheme.description}
+              eligibility={scheme.eligibility}
+              steps={scheme.steps}
+            />
+          </div>
 
           {scheme?.introducedDate && (
             <div className="mt-4 inline-flex items-center gap-2 px-3 py-1 bg-indigo-50 text-indigo-700 rounded-full text-xs sm:text-sm font-semibold">

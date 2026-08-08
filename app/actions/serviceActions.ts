@@ -5,6 +5,7 @@ import Service from "@/models/Service";
 import { revalidatePath } from "next/cache";
 import { IService } from "@/lib/types";
 import { Types } from "mongoose";
+import { cache } from "react";
 
 // Interface for the MongoDB Document after .lean()
 interface LeanService extends Omit<IService, '_id' | 'lastUpdated'> {
@@ -49,13 +50,13 @@ export async function createService(data: Partial<IService>): Promise<IService> 
   return JSON.parse(JSON.stringify(newService));
 }
 
-// 2. GET ALL
-export async function getAllServices(type?: 'scheme' | 'service'): Promise<IService[]> {
+// 2. GET ALL (Cached per request to prevent multiple DB queries)
+export const getAllServices = cache(async (type?: 'scheme' | 'service'): Promise<IService[]> => {
   await connectToDatabase();
   const query: StrictServiceQuery = type ? { type } : {};
   const services = await Service.find(query).sort({ introducedDate: -1, lastUpdated: -1 }).lean<LeanService[]>();
   return services.map(mapToIService);
-}
+});
 
 // 3. GET SINGLE
 export async function getServiceBySlug(slug: string): Promise<IService | null> {

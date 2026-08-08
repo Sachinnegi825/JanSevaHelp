@@ -9,20 +9,22 @@ export const metadata: Metadata = {
 
 export default function AboutPage() {
   return (
-    <div className="min-h-screen bg-slate-50 py-12 md:py-20">
-      <div className="container mx-auto px-4 max-w-6xl">
-        {/* 1. Header */}
-        <div className="text-center max-w-3xl mx-auto mb-16">
-          <h1 className="text-4xl md:text-5xl font-black text-slate-900 mb-6 tracking-tight">
-            Empowering Citizens with{" "}
-            <span className="text-indigo-600">Clear Information</span>
+    <div className="min-h-screen bg-slate-50">
+      {/* Premium Page Header */}
+      <div className="bg-gradient-to-br from-slate-900 via-indigo-950 to-slate-900 pt-16 pb-32 relative overflow-hidden">
+        <div className="absolute inset-0 opacity-[0.05]" style={{ backgroundImage: 'radial-gradient(circle, #818cf8 1px, transparent 1px)', backgroundSize: '32px 32px' }} />
+        <div className="container mx-auto px-4 max-w-3xl text-center relative z-10">
+          <p className="text-indigo-400 text-xs font-bold uppercase tracking-widest mb-3">Our Mission</p>
+          <h1 className="text-4xl md:text-5xl font-black text-white tracking-tight mb-4 leading-tight">
+            Empowering Citizens with <span className="text-transparent bg-clip-text bg-gradient-to-r from-indigo-400 to-violet-400">Clear Information</span>
           </h1>
-          <p className="text-lg md:text-xl text-slate-600 leading-relaxed font-medium">
-            Navigating government portals shouldn't be a headache. We built
-            JanSevaHelp to bridge the gap between Indian citizens and their
-            rightful benefits.
+          <p className="text-lg text-slate-400 font-medium">
+            Navigating government portals shouldn't be a headache. We built JanSevaHelp to bridge the gap between Indian citizens and their rightful benefits.
           </p>
         </div>
+      </div>
+
+      <div className="container mx-auto px-4 max-w-6xl -mt-20 relative z-20 pb-20">
 
         {/* 2. Impactful Hero Image (RESTORED) */}
         <div className="w-full h-full rounded-[2rem] overflow-hidden mb-20 shadow-2xl relative">

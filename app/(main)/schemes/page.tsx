@@ -29,23 +29,27 @@ export default async function SchemesPage({
   });
 
   return (
-    <div className="min-h-screen bg-slate-50 py-12">
-      <div className="container mx-auto px-4 max-w-7xl">
-        <div className="mb-10 text-center max-w-2xl mx-auto">
-          <h1 className="text-3xl md:text-4xl font-black text-slate-900 mb-3 tracking-tight">
-            Find Your <span className="text-indigo-600">Perfect Scheme</span>
+    <div className="min-h-screen bg-slate-50">
+      {/* Page header banner */}
+      <div className="bg-gradient-to-br from-slate-900 via-indigo-950 to-slate-900 pt-14 pb-16 relative overflow-hidden">
+        <div className="absolute inset-0 opacity-[0.05]" style={{ backgroundImage: 'radial-gradient(circle, #818cf8 1px, transparent 1px)', backgroundSize: '32px 32px' }} />
+        <div className="container mx-auto px-4 max-w-3xl text-center relative z-10">
+          <p className="text-indigo-400 text-xs font-bold uppercase tracking-widest mb-3">Schemes Directory</p>
+          <h1 className="text-3xl md:text-5xl font-black text-white mb-4 tracking-tight">
+            Find Your <span className="text-transparent bg-clip-text bg-gradient-to-r from-indigo-400 to-violet-400">Perfect Scheme</span>
           </h1>
-          <p className="text-slate-500 font-medium md:text-lg mb-8">
-            Search across 500+ government schemes updated for 2026.
+          <p className="text-slate-400 font-medium md:text-lg mb-8">
+            Search across 250+ government schemes updated for 2026.
           </p>
           <SearchInput placeholder="Search schemes by name, category, or keywords..." />
         </div>
+      </div>
+
+      <div className="container mx-auto px-4 max-w-7xl py-10">
 
         <div className="flex flex-col md:flex-row gap-8 items-start">
-          <aside className="w-full md:w-64 md:sticky top-24 space-y-6">
-            <div className="bg-white p-6 rounded-3xl border border-slate-200 shadow-sm">
-              <FormFilters />
-            </div>
+          <aside className="w-full md:w-64 md:sticky top-24 space-y-6 shrink-0">
+            <FormFilters />
           </aside>
 
           <div className="flex-1 w-full">
@@ -61,33 +65,30 @@ export default async function SchemesPage({
                 </Link>
               </div>
             ) : (
-              <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+              <div className="grid grid-cols-1 lg:grid-cols-2 gap-5">
                 {services.map((s: IService) => (
-                  <Link key={s._id} href={`/schemes/${s.slug}`} className="group">
-                    <article
-                      className="bg-white rounded-3xl border border-slate-200 p-8 hover:shadow-xl hover:border-indigo-100 transition-all duration-300 h-full flex flex-col hover:-translate-y-1"
-                    >
-                      <span className="px-3 py-1 rounded-full text-[10px] font-black uppercase bg-indigo-50 text-indigo-700 w-fit mb-4 group-hover:bg-indigo-600 group-hover:text-white transition-colors">
-                        {s.category}
-                      </span>
-                      
-                      <h3 className="text-xl font-bold mb-3 group-hover:text-indigo-600 transition-colors">
+                  <Link key={s._id} href={`/schemes/${s.slug}`} className="group cursor-pointer">
+                    <article className="bg-white rounded-2xl border border-slate-100 p-6 hover:shadow-xl hover:shadow-indigo-100/60 hover:border-indigo-200 transition-all duration-300 h-full flex flex-col hover:-translate-y-1">
+                      <div className="flex items-start justify-between mb-4">
+                        <span className="px-2.5 py-1 rounded-lg text-[10px] font-black uppercase bg-indigo-50 text-indigo-600 tracking-wider">
+                          {s.category}
+                        </span>
+                        <div className="h-8 w-8 rounded-xl bg-slate-50 border border-slate-100 flex items-center justify-center group-hover:bg-indigo-600 group-hover:border-indigo-600 transition-all duration-300 shadow-sm shrink-0">
+                          <ArrowRight className="w-4 h-4 text-slate-400 group-hover:text-white group-hover:translate-x-0.5 transition-all" />
+                        </div>
+                      </div>
+
+                      <h3 className="text-base font-bold text-slate-800 mb-2 group-hover:text-indigo-700 transition-colors leading-snug">
                         {s.name}
                       </h3>
-                      
-                      <p className="text-slate-500 text-sm mb-6 grow line-clamp-2">
+
+                      <p className="text-slate-500 text-sm mb-4 grow line-clamp-2 leading-relaxed">
                         {s.summary}
                       </p>
 
-                      <div className="pt-4 border-t flex items-center justify-between mt-auto">
-                        <div className="text-xs font-bold text-slate-400 uppercase flex items-center gap-1">
-                          <MapPin className="w-4 h-4" />{" "}
-                          {s.rules?.state || "All India"}
-                        </div>
-
-                        <div className="h-10 w-10 rounded-xl bg-slate-50 flex items-center justify-center group-hover:bg-indigo-600 group-hover:text-white transition-all shadow-sm">
-                          <ArrowRight className="w-5 h-5 group-hover:translate-x-0.5 transition-transform" />
-                        </div>
+                      <div className="pt-3 border-t border-slate-50 flex items-center gap-2 text-xs font-semibold text-slate-400">
+                        <MapPin className="w-3.5 h-3.5" />
+                        {s.rules?.state || "All India"}
                       </div>
                     </article>
                   </Link>
