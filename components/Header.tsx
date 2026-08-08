@@ -52,9 +52,22 @@ export default function Header() {
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 20);
+    // Initial check
+    onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
+
+  // Force smooth scroll to top on route change to fix Next.js interrupted scroll bug
+  useEffect(() => {
+    // Ensure the header resets immediately
+    setScrolled(false);
+    // Give Next.js a tiny delay to finish its own router jump, then enforce smooth scroll to absolute 0
+    const timeout = setTimeout(() => {
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }, 50);
+    return () => clearTimeout(timeout);
+  }, [pathname]);
 
   const handleClose = () => setIsOpen(false);
 
