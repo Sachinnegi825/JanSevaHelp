@@ -10,15 +10,20 @@ import CategoryGrid from "@/components/CategoryGrid";
 
 // TOP-NOTCH SEO METADATA
 export const metadata: Metadata = {
-  title: "JanSevaHelp | Find Government Schemes & Services",
+  title: "JanSevaHelp | Sarkari Yojana & Government Schemes Online Apply",
   description:
-    "Browse our comprehensive directory of government schemes, scholarships, and public services in India.",
+    "Find details on Sarkari Yojana, PM Kisan, E-Shram, and all major Indian government schemes. Check eligibility, required documents, and online apply process.",
   keywords: [
+    "sarkari yojana",
     "government schemes",
+    "sarkari yojana list 2026",
+    "online form",
     "pm kisan",
     "ayushman bharat",
-    "sarkari yojana",
+    "sarkari yojana registration",
     "india benefits",
+    "yojana ki jankari",
+    "jansevahelp"
   ],
 };
 

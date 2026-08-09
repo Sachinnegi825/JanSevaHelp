@@ -32,8 +32,17 @@ export async function generateMetadata({
   if (!scheme) return { title: "Not Found" };
 
   return {
-    title: `${scheme.name} - Eligibility & Application Process | JanSevaHelp`,
-    description: scheme.summary,
+    title: `${scheme.name} - Eligibility, Benefits & Kaise Apply Kare | JanSevaHelp`,
+    description: `${scheme.summary} - Jaaniye iske bare mein, zaroori documents, aur form kaise bhare.`,
+    keywords: [
+      scheme.name,
+      `${scheme.name} online apply`,
+      `${scheme.name} kaise bhare`,
+      `${scheme.name} check status`,
+      "sarkari yojana",
+      "sarkari yojana list",
+      scheme.category
+    ],
     alternates: { canonical: `https://www.jansevahelp.com/schemes/${slug}` },
     openGraph: {
       title: `${scheme.name} | JanSevaHelp`,
@@ -66,6 +75,8 @@ export default async function SchemeDetailPage({
     description: scheme.summary,
     datePublished: scheme.lastUpdated,
     author: { "@type": "Organization", name: "JanSevaHelp" },
+    inLanguage: ["en-IN", "hi-IN"],
+    keywords: `${scheme.name}, sarkari yojana, kaise apply kare, online form`,
   };
 
   let jsonLdFaq = null;
@@ -98,7 +109,7 @@ export default async function SchemeDetailPage({
       )}
 
       <div className="container mx-auto px-4 sm:px-6 py-8 sm:py-12 max-w-4xl">
-        
+
         {/* HEADER */}
         <div className="mb-6 sm:mb-8">
           <Badge className="mb-3 sm:mb-4 bg-indigo-100 text-indigo-700 capitalize text-xs sm:text-sm px-3 py-1">
@@ -148,11 +159,11 @@ export default async function SchemeDetailPage({
 
         {/* CONTENT */}
         <div className="prose prose-sm sm:prose lg:prose-lg max-w-none text-slate-700 space-y-8 sm:space-y-10">
-          
+
           {/* OVERVIEW */}
           <section>
             <h2 className="text-xl sm:text-2xl font-bold text-slate-900">
-              Overview
+              Overview (Iske Baare Mein)
             </h2>
             <div className="whitespace-pre-line leading-relaxed text-sm sm:text-base">
               {scheme.description}
@@ -164,7 +175,7 @@ export default async function SchemeDetailPage({
             <CardContent className="pt-4 sm:pt-6">
               <h3 className="text-lg sm:text-xl font-bold text-emerald-900 flex items-center gap-2 mb-3 sm:mb-4">
                 <CheckCircle className="h-5 w-5 sm:h-6 sm:w-6" />
-                Who is Eligible?
+                Who is Eligible? (Kaun Apply Kar Sakta Hai?)
               </h3>
 
               <ul className="list-disc pl-5 space-y-1 sm:space-y-2 text-sm sm:text-base">
@@ -179,7 +190,7 @@ export default async function SchemeDetailPage({
           <section>
             <h3 className="text-lg sm:text-xl font-bold text-slate-900 flex items-center gap-2 mb-3 sm:mb-4">
               <FileText className="h-5 w-5 sm:h-6 sm:w-6 text-blue-600" />
-              Documents Required
+              Documents Required (Zaroori Dastavez)
             </h3>
 
             <ul className="grid grid-cols-1 sm:grid-cols-2 gap-2 sm:gap-3">
@@ -198,7 +209,7 @@ export default async function SchemeDetailPage({
           <section>
             <h3 className="text-lg sm:text-xl font-bold text-slate-900 flex items-center gap-2 mb-3 sm:mb-4">
               <ListChecks className="h-5 w-5 sm:h-6 sm:w-6 text-violet-600" />
-              How to Apply
+              How to Apply (Form Kaise Bhare)
             </h3>
 
             <ol className="space-y-3 sm:space-y-4">
@@ -208,7 +219,7 @@ export default async function SchemeDetailPage({
                     {i + 1}
                   </span>
                   <span className="text-sm sm:text-base whitespace-pre-line">{step.replace(/\\n/g, '\n')}
-</span>
+                  </span>
                 </li>
               ))}
             </ol>
@@ -220,7 +231,7 @@ export default async function SchemeDetailPage({
             <section className="bg-white border rounded-xl sm:rounded-2xl p-4 sm:p-6">
               <h3 className="text-lg sm:text-xl font-bold text-slate-900 flex items-center gap-2 mb-4 sm:mb-6">
                 <HelpCircle className="h-5 w-5 sm:h-6 sm:w-6 text-orange-600" />
-                FAQs
+                Frequently Asked Questions (Aksar Puche Jane Wale Sawal)
               </h3>
 
               <Accordion type="single" collapsible className="w-full">

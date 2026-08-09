@@ -32,8 +32,18 @@ export async function generateMetadata({
   if (!scheme) return { title: "Not Found" };
 
   return {
-    title: `${scheme.name} - Online Application & Details | JanSevaHelp`,
-    description: scheme.summary,
+    title: `${scheme.name} - Online Application, Process & Kaise Apply Kare | JanSevaHelp`,
+    description: `${scheme.summary} - Jaaniye iske bare mein, zaroori documents, aur form kaise bhare.`,
+    keywords: [
+      scheme.name,
+      `${scheme.name} online apply`,
+      `${scheme.name} kaise bhare`,
+      `${scheme.name} download form`,
+      `${scheme.name} check status`,
+      "sarkari yojana",
+      "portal registration",
+      scheme.category
+    ],
     alternates: { canonical: `https://www.jansevahelp.com/services/${slug}` },
     openGraph: {
       title: `${scheme.name} | JanSevaHelp`,
@@ -66,6 +76,8 @@ export default async function ServiceDetailPage({
     description: scheme.summary,
     datePublished: scheme.lastUpdated,
     author: { "@type": "Organization", name: "JanSevaHelp" },
+    inLanguage: ["en-IN", "hi-IN"],
+    keywords: `${scheme.name}, sarkari yojana, portal registration, online form kaise bhare, download form`,
   };
 
   let jsonLdFaq = null;
@@ -176,7 +188,7 @@ export default async function ServiceDetailPage({
           {scheme.description && (
             <section>
               <h2 className="text-xl sm:text-2xl font-black text-slate-900 mb-3 sm:mb-4">
-                Overview
+                Overview (Iske Baare Mein)
               </h2>
               <div className="whitespace-pre-line leading-relaxed text-sm sm:text-lg">
                 {scheme.description}
@@ -191,7 +203,7 @@ export default async function ServiceDetailPage({
                 <CardContent className="pt-5 sm:pt-8 pb-6 sm:pb-8 px-4 sm:px-6 md:px-8">
                   <h3 className="text-lg sm:text-xl font-black text-emerald-900 flex items-center gap-2 sm:gap-3 mb-4 sm:mb-6">
                     <CheckCircle className="h-5 w-5 sm:h-7 sm:w-7 text-emerald-600" />
-                    Who is Eligible?
+                    Who is Eligible? (Kaun Apply Kar Sakta Hai?)
                   </h3>
                   <ul className="list-disc pl-5 space-y-2 sm:space-y-3 font-medium text-emerald-900/80 text-sm sm:text-base">
                     {scheme.eligibility.map((item: string, i: number) => (
@@ -208,7 +220,7 @@ export default async function ServiceDetailPage({
               <section>
                 <h3 className="text-lg sm:text-xl font-black text-slate-900 flex items-center gap-2 sm:gap-3 mb-4 sm:mb-6">
                   <FileText className="h-5 w-5 sm:h-7 sm:w-7 text-blue-600" />
-                  Documents Required
+                  Documents Required (Zaroori Dastavez)
                 </h3>
 
                 <ul className="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4">
@@ -240,7 +252,7 @@ export default async function ServiceDetailPage({
             <section>
               <h3 className="text-xl sm:text-2xl font-black text-slate-900 flex items-center gap-2 sm:gap-3 mb-4 sm:mb-6">
                 <ListChecks className="h-5 w-5 sm:h-7 sm:w-7 text-violet-600" />
-                Process & Guidelines
+                Process & Guidelines (Kaise Apply Kare)
               </h3>
 
               <div className="bg-slate-50 border border-slate-200 rounded-2xl sm:rounded-[2rem] p-4 sm:p-6 md:p-8 shadow-sm">
@@ -286,7 +298,7 @@ export default async function ServiceDetailPage({
             <section className="bg-white border border-slate-200 rounded-2xl sm:rounded-3xl p-4 sm:p-6 md:p-8 shadow-sm">
               <h3 className="text-lg sm:text-xl font-black text-slate-900 flex items-center gap-2 sm:gap-3 mb-6 sm:mb-8">
                 <HelpCircle className="h-5 w-5 sm:h-7 sm:w-7 text-orange-500" />
-                Frequently Asked Questions
+                Frequently Asked Questions (Aksar Puche Jane Wale Sawal)
               </h3>
 
               <Accordion type="single" collapsible className="w-full">

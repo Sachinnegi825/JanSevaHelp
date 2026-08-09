@@ -17,20 +17,28 @@ export const metadata: Metadata = {
   description:
     "Your trusted platform for Indian government schemes, financial benefits, application procedures, and essential public services.",
   keywords: [
-    "government schemes",
-    "india",
     "sarkari yojana",
+    "government schemes india",
+    "online apply kaise kare",
+    "sarkari yojana 2026",
+    "sarkari yojana list",
+    "pm yojana",
+    "rozgar yojana",
+    "check status",
+    "nayi sarkari yojana",
+    "india benefits",
+    "online form kaise bhare",
+    "jansevahelp",
     "pm kisan",
-    "ration card",
-    "how to apply",
+    "ration card"
   ],
   openGraph: {
     type: "website",
     locale: "en_IN",
     siteName: "JanSevaHelp",
-    title: "JanSevaHelp | Government Schemes & Services",
+    title: "JanSevaHelp | Sarkari Yojana & Government Schemes",
     description:
-      "Browse our comprehensive directory of government schemes and public services in India.",
+      "Browse our comprehensive directory of government schemes (Sarkari Yojana), check eligibility, and learn how to apply online.",
   },
   twitter: {
     card: "summary_large_image",
@@ -57,7 +65,8 @@ export default function RootLayout({
     "name": "JanSevaHelp",
     "url": "https://www.jansevahelp.com",
     "logo": "https://www.jansevahelp.com/apple-touch-icon.png",
-    "description": "Your trusted platform for Indian government schemes, financial benefits, application procedures, and essential public services."
+    "description": "Your trusted platform for Indian government schemes (Sarkari Yojana), financial benefits, application procedures, and essential public services.",
+    "keywords": "sarkari yojana, government schemes india, online apply kaise kare, pm yojana, sarkari yojana list"
   };
 
   return (
