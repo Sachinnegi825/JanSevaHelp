@@ -27,17 +27,33 @@ const steps = [
   },
 ];
 
-export default function HowItWorks() {
+export default function HowItWorks({ lang = "en" }: { lang?: "en" | "hi" }) {
+  const isHi = lang === "hi";
+  const hiTitles: Record<number, { title: string; description: string }> = {
+    1: {
+      title: "खोजें और चुनें",
+      description: "श्रेणी, राज्य या नाम से आसानी से सरकारी योजनाएं, छात्रवृत्ति और जन सेवाएं खोजें।",
+    },
+    2: {
+      title: "नियम और दस्तावेज़ समझें",
+      description: "सरल भाषा में पात्रता, आवश्यक दस्तावेज़ और आवेदन की पूरी प्रक्रिया जानें।",
+    },
+    3: {
+      title: "आसानी से आवेदन करें",
+      description: "सुरक्षित और सीधे आधिकारिक सरकारी पोर्टल लिंक के माध्यम से आत्मविश्वास के साथ आवेदन करें।",
+    },
+  };
   return (
     <section className="py-16 bg-white relative">
       <div className="container mx-auto px-4 max-w-6xl">
         <div className="text-center mb-16">
           <h2 className="text-4xl md:text-5xl font-extrabold text-slate-900 tracking-tight mb-4">
-            How It Works
+            {isHi ? "यह कैसे काम करता है" : "How It Works"}
           </h2>
           <p className="text-xl text-slate-500 max-w-2xl mx-auto">
-            From confusing government portals to clear, actionable steps in just
-            3 simple stages.
+            {isHi
+              ? "जटिल सरकारी पोर्टल से लेकर आसान, स्पष्ट जानकारी तक — बस 3 सरल चरणों में।"
+              : "From confusing government portals to clear, actionable steps in just 3 simple stages."}
           </p>
         </div>
 
@@ -59,10 +75,10 @@ export default function HowItWorks() {
                 {step.id}
               </div>
               <h3 className="text-2xl font-bold mb-3 text-slate-900 relative z-10">
-                {step.title}
+                {isHi ? hiTitles[step.id].title : step.title}
               </h3>
               <p className="text-slate-500 leading-relaxed text-lg relative z-10">
-                {step.description}
+                {isHi ? hiTitles[step.id].description : step.description}
               </p>
             </div>
           ))}

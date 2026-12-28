@@ -25,6 +25,14 @@ export const metadata: Metadata = {
     "yojana ki jankari",
     "jansevahelp"
   ],
+  alternates: {
+    canonical: "https://www.jansevahelp.com",
+    languages: {
+      en: "https://www.jansevahelp.com",
+      hi: "https://www.jansevahelp.com/hi",
+      "x-default": "https://www.jansevahelp.com",
+    },
+  },
 };
 
 export default function Home() {

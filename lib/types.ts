@@ -10,6 +10,16 @@ export interface ServiceRules {
   state?: string;
 }
 
+export interface ServiceTranslation {
+  name?: string;
+  summary?: string;
+  description?: string;
+  eligibility?: string[];
+  documents?: string[];
+  steps?: string[];
+  faqs?: FAQ[];
+}
+
 export interface IService {
   _id: string;
   name: string;
@@ -27,6 +37,7 @@ export interface IService {
   otherLink?: string;
   introducedDate?: string;
   faqs: FAQ[];
+  hi?: ServiceTranslation;
   lastUpdated: string | null;
 }
 

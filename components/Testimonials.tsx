@@ -50,7 +50,8 @@ const FEATURED_TESTIMONIALS = [
   },
 ];
 
-export default async function Testimonials() {
+export default async function Testimonials({ lang = "en" }: { lang?: "en" | "hi" }) {
+  const isHi = lang === "hi";
   const userReviews = await getApprovedReviews();
   const allTestimonials = [...FEATURED_TESTIMONIALS, ...userReviews];
 
@@ -64,11 +65,13 @@ export default async function Testimonials() {
         <div className="flex flex-col md:flex-row items-center justify-between gap-8 mb-16">
           <div className="text-center md:text-left">
             <h2 className="text-4xl md:text-5xl font-black text-white mb-4 tracking-tight">
-              Loved by <span className="text-indigo-400">Citizens</span>
+              {isHi ? "नागरिकों का " : "Loved by "}
+              <span className="text-indigo-400">{isHi ? "भरोसा" : "Citizens"}</span>
             </h2>
             <p className="text-slate-400 text-lg max-w-xl">
-              Real stories from people across India who found their government
-              benefits using JanSevaHelp.
+              {isHi
+                ? "भारत भर के नागरिकों के अनुभव, जिन्होंने JanSevaHelp से सही सरकारी योजनाओं का लाभ पाया।"
+                : "Real stories from people across India who found their government benefits using JanSevaHelp."}
             </p>
           </div>
 
@@ -80,7 +83,7 @@ export default async function Testimonials() {
               >
                 <div className="absolute inset-0 bg-gradient-to-r from-white/0 via-white/10 to-white/0 -translate-x-full group-hover:animate-[shimmer_1.5s_infinite] transition-transform"></div>
                 <MessageSquarePlus className="mr-2 h-6 w-6 group-hover:rotate-12 transition-transform" />
-                Share Your Story
+                {isHi ? "अपना अनुभव साझा करें" : "Share Your Story"}
               </Button>
             </SheetTrigger>
             <SheetContent

@@ -11,15 +11,27 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const allItems = await getAllServices();
 
   // Automatically sort URLs into /schemes or /services based on their database type
-  const dynamicUrls = allItems.map((item: IService) => {
+  const dynamicUrls = allItems.flatMap((item: IService) => {
     const folderPath = item.type === 'scheme' ? 'schemes' : 'services';
-    
-    return {
+    const baseEntry = {
       url: `${baseUrl}/${folderPath}/${item.slug}`,
       lastModified: new Date(item.lastUpdated || Date.now()),
       changeFrequency: 'weekly' as const,
-      priority: item.type === 'scheme' ? 0.9 : 0.8, // Slightly higher priority for financial schemes
+      priority: item.type === 'scheme' ? 0.9 : 0.8,
     };
+
+    if (item.hi?.name) {
+      return [
+        baseEntry,
+        {
+          ...baseEntry,
+          url: `${baseUrl}/hi/${folderPath}/${item.slug}`,
+          priority: item.type === 'scheme' ? 0.85 : 0.75,
+        },
+      ];
+    }
+
+    return [baseEntry];
   });
 
   // Add your main static routes
@@ -29,6 +41,12 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       lastModified: new Date(),
       changeFrequency: 'daily',
       priority: 1.0,
+    },
+    {
+      url: `${baseUrl}/hi`,
+      lastModified: new Date(),
+      changeFrequency: 'daily',
+      priority: 0.95,
     },
     {
       url: `${baseUrl}/schemes`,

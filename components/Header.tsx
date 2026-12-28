@@ -3,7 +3,7 @@
 import { useState, useEffect } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Menu, X, Sparkles } from "lucide-react";
+import { Menu, X, Sparkles, Languages } from "lucide-react";
 
 const navItems = [
   { name: "Home", href: "/" },
@@ -71,6 +71,19 @@ export default function Header() {
 
   const handleClose = () => setIsOpen(false);
 
+  const isHindiRoute = pathname === "/hi" || pathname.startsWith("/hi/");
+  const isHomeRoute = pathname === "/" || pathname === "/hi";
+  const isDetailBilingualRoute = /^(\/hi)?\/(schemes|services)\/[^/]+$/.test(pathname);
+  const langToggleHref = isHomeRoute
+    ? isHindiRoute
+      ? "/"
+      : "/hi"
+    : isDetailBilingualRoute
+      ? isHindiRoute
+        ? pathname.replace(/^\/hi/, "")
+        : `/hi${pathname}`
+      : null;
+
   return (
     <header
       className={`sticky top-0 z-50 transition-all duration-500 ease-in-out ${
@@ -125,6 +138,15 @@ export default function Header() {
                   </Link>
                 );
               })}
+              {langToggleHref && (
+                <Link
+                  href={langToggleHref}
+                  className="ml-2 inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-bold border border-indigo-200 bg-indigo-50/70 text-indigo-700 hover:bg-indigo-100 transition-colors"
+                >
+                  <Languages className="h-3.5 w-3.5" />
+                  {isHindiRoute ? "English" : "हिंदी"}
+                </Link>
+              )}
             </nav>
 
             {/* MOBILE BUTTON */}
@@ -170,6 +192,21 @@ export default function Header() {
                   </Link>
                 );
               })}
+              {langToggleHref && (
+                <Link
+                  href={langToggleHref}
+                  onClick={handleClose}
+                  className="cursor-pointer flex items-center justify-between p-3.5 rounded-2xl font-bold text-sm bg-indigo-50 text-indigo-700 mt-1"
+                >
+                  <span className="flex items-center gap-2">
+                    <Languages className="h-4 w-4" />
+                    {isHindiRoute ? "Switch to English" : "हिंदी में पढ़ें"}
+                  </span>
+                  <span className="text-xs font-black uppercase">
+                    {isHindiRoute ? "EN" : "HI"}
+                  </span>
+                </Link>
+              )}
             </div>
           </div>
         </div>

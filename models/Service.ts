@@ -33,6 +33,15 @@ const ServiceSchema = new mongoose.Schema({
   
   // SEO & Maintenance
   faqs: [{ question: String, answer: String }],
+  hi: {
+    name: String,
+    summary: String,
+    description: String,
+    eligibility: [String],
+    documents: [String],
+    steps: [String],
+    faqs: [{ question: String, answer: String }],
+  },
   lastUpdated: { type: Date, default: Date.now }
 });
 

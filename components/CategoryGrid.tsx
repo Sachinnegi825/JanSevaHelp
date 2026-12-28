@@ -2,7 +2,8 @@ import Link from "next/link";
 import { CATEGORIES, STATES } from "@/lib/constants";
 import { FolderOpen, MapPin, ChevronRight } from "lucide-react";
 
-export default function CategoryGrid() {
+export default function CategoryGrid({ lang = "en" }: { lang?: "en" | "hi" }) {
+  const isHi = lang === "hi";
   return (
     <section className="py-16 bg-slate-50">
       <div className="container mx-auto px-4 max-w-7xl">
@@ -12,7 +13,7 @@ export default function CategoryGrid() {
           <div className="bg-white rounded-2xl border border-slate-200 shadow-lg overflow-hidden flex flex-col h-full">
             <div className="bg-slate-900 p-4 text-center">
               <h3 className="text-xl font-black text-white flex items-center justify-center gap-2 tracking-wide uppercase">
-                <FolderOpen className="h-5 w-5" /> Browse by Category
+                <FolderOpen className="h-5 w-5" /> {isHi ? "श्रेणी के अनुसार खोजें" : "Browse by Category"}
               </h3>
             </div>
             <ul className="flex-1 divide-y divide-slate-100">
@@ -39,7 +40,7 @@ export default function CategoryGrid() {
           <div className="bg-white rounded-2xl border border-slate-200 shadow-lg overflow-hidden flex flex-col h-full">
             <div className="bg-slate-900 p-4 text-center">
               <h3 className="text-xl font-black text-white flex items-center justify-center gap-2 tracking-wide uppercase">
-                <MapPin className="h-5 w-5" /> Browse by State
+                <MapPin className="h-5 w-5" /> {isHi ? "राज्य के अनुसार खोजें" : "Browse by State"}
               </h3>
             </div>
             <ul className="flex-1 divide-y divide-slate-100">
@@ -64,7 +65,7 @@ export default function CategoryGrid() {
                   href="/schemes?state=all"
                   className="font-bold text-slate-700 hover:text-slate-900"
                 >
-                  View All States →
+                  {isHi ? "सभी राज्य देखें →" : "View All States →"}
                 </Link>
               </li>
             </ul>

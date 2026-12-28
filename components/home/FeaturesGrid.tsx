@@ -1,9 +1,10 @@
-export default function FeaturesGrid() {
+export default function FeaturesGrid({ lang = "en" }: { lang?: "en" | "hi" }) {
+  const isHi = lang === "hi";
   const stats = [
-    { val: "50+", label: "Schemes & Services", color: "from-indigo-500 to-indigo-600", bg: "bg-indigo-50", text: "text-indigo-700" },
-    { val: "12", label: "Key Categories", color: "from-violet-500 to-violet-600", bg: "bg-violet-50", text: "text-violet-700" },
-    { val: "36", label: "States Covered", color: "from-emerald-500 to-emerald-600", bg: "bg-emerald-50", text: "text-emerald-700" },
-    { val: "100%", label: "Verified Links", color: "from-amber-500 to-orange-500", bg: "bg-amber-50", text: "text-amber-700" },
+    { val: "50+", label: isHi ? "योजनाएं और सेवाएं" : "Schemes & Services", color: "from-indigo-500 to-indigo-600", bg: "bg-indigo-50", text: "text-indigo-700" },
+    { val: "12", label: isHi ? "मुख्य श्रेणियां" : "Key Categories", color: "from-violet-500 to-violet-600", bg: "bg-violet-50", text: "text-violet-700" },
+    { val: "36", label: isHi ? "राज्य व केंद्र शासित प्रदेश" : "States Covered", color: "from-emerald-500 to-emerald-600", bg: "bg-emerald-50", text: "text-emerald-700" },
+    { val: "100%", label: isHi ? "सत्यापित लिंक" : "Verified Links", color: "from-amber-500 to-orange-500", bg: "bg-amber-50", text: "text-amber-700" },
   ];
 
   return (
