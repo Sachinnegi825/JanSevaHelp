@@ -52,6 +52,9 @@ export const metadata: Metadata = {
   verification: {
     google: "4YkIAWb0ntyrXs6VB7FsZbJh2fPUIsNPVvZ8pbfB8OY",
   },
+  other: {
+    "google-adsense-account": "ca-pub-5031448488869829",
+  },
 };
 
 export default function RootLayout({
@@ -80,6 +83,13 @@ export default function RootLayout({
         />
       </head>
       <body className="min-h-screen bg-slate-50 flex flex-col font-sans">
+        {/* Google AdSense */}
+        <Script
+          async
+          src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5031448488869829"
+          crossOrigin="anonymous"
+          strategy="afterInteractive"
+        />
         {/* Google Analytics */}
         <Script
           src="https://www.googletagmanager.com/gtag/js?id=G-9644E18V8K"
