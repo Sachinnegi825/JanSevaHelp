@@ -20,13 +20,24 @@ export default async function SchemesPage({
   const params = await searchParams;
   const page = Number(params.page) || 1;
 
-  const { data: services, totalPages } = await getFilteredServices({
+  let { data: services, totalPages } = await getFilteredServices({
     search: params.q,
     type: "scheme",
     category: params.category,
     state: params.state,
     page: page,
   });
+
+  if (services.length === 0 && params.category && params.category !== "all") {
+    const fallback = await getFilteredServices({
+      search: params.q,
+      category: params.category,
+      state: params.state,
+      page: page,
+    });
+    services = fallback.data;
+    totalPages = fallback.totalPages;
+  }
 
   return (
     <div className="min-h-screen bg-slate-50">
@@ -39,7 +50,7 @@ export default async function SchemesPage({
             Find Your <span className="text-transparent bg-clip-text bg-gradient-to-r from-indigo-400 to-violet-400">Perfect Scheme</span>
           </h1>
           <p className="text-slate-400 font-medium md:text-lg mb-8">
-            Search across 250+ government schemes updated for 2026.
+            Search across 50+ government schemes &amp; services updated for 2026.
           </p>
           <SearchInput placeholder="Search schemes by name, category, or keywords..." />
         </div>
@@ -67,7 +78,7 @@ export default async function SchemesPage({
             ) : (
               <div className="grid grid-cols-1 lg:grid-cols-2 gap-5">
                 {services.map((s: IService) => (
-                  <Link key={s._id} href={`/schemes/${s.slug}`} className="group cursor-pointer">
+                  <Link key={s._id} href={`/${s.type === "service" ? "services" : "schemes"}/${s.slug}`} className="group cursor-pointer">
                     <article className="bg-white rounded-2xl border border-slate-100 p-6 hover:shadow-xl hover:shadow-indigo-100/60 hover:border-indigo-200 transition-all duration-300 h-full flex flex-col hover:-translate-y-1">
                       <div className="flex items-start justify-between mb-4">
                         <span className="px-2.5 py-1 rounded-lg text-[10px] font-black uppercase bg-indigo-50 text-indigo-600 tracking-wider">

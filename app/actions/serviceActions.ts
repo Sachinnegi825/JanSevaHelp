@@ -123,7 +123,8 @@ export async function getFilteredServices(params: {
   }
 
   if (params.category && params.category !== 'all') {
-    query.category = { $regex: new RegExp(`^${params.category}$`, "i") };
+    const escapedCategory = params.category.trim().replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+    query.category = { $regex: new RegExp(`^${escapedCategory}$`, "i") };
   }
 
   if (params.state && params.state !== 'all') {

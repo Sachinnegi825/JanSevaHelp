@@ -13,7 +13,7 @@ export default async function LatestSlider() {
         {[...latest, ...latest, ...latest].map((item: IService, i: number) => (
           <Link
             key={i}
-            href={`/services/${item.slug}`}
+            href={`/${item.type === "scheme" ? "schemes" : "services"}/${item.slug}`}
             className="flex items-center gap-3 font-bold hover:text-white transition-colors"
           >
             <span className="bg-indigo-600 text-white px-2 py-0.5 rounded text-[10px] font-black uppercase">

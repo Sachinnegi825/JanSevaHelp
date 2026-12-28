@@ -1,7 +1,7 @@
 export default function FeaturesGrid() {
   const stats = [
-    { val: "250+", label: "Active Schemes", color: "from-indigo-500 to-indigo-600", bg: "bg-indigo-50", text: "text-indigo-700" },
-    { val: "50k+", label: "Monthly Users", color: "from-violet-500 to-violet-600", bg: "bg-violet-50", text: "text-violet-700" },
+    { val: "50+", label: "Schemes & Services", color: "from-indigo-500 to-indigo-600", bg: "bg-indigo-50", text: "text-indigo-700" },
+    { val: "12", label: "Key Categories", color: "from-violet-500 to-violet-600", bg: "bg-violet-50", text: "text-violet-700" },
     { val: "36", label: "States Covered", color: "from-emerald-500 to-emerald-600", bg: "bg-emerald-50", text: "text-emerald-700" },
     { val: "100%", label: "Verified Links", color: "from-amber-500 to-orange-500", bg: "bg-amber-50", text: "text-amber-700" },
   ];

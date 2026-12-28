@@ -60,7 +60,7 @@ export default function HeroSection() {
         <div className="flex flex-wrap items-center justify-center gap-6 text-sm text-slate-500">
           {[
             { icon: <Shield className="h-4 w-4 text-emerald-500" />, text: "Verified Information" },
-            { icon: <Zap className="h-4 w-4 text-yellow-500" />, text: "250+ Live Schemes" },
+            { icon: <Zap className="h-4 w-4 text-yellow-500" />, text: "50+ Schemes & Services" },
             { icon: <span className="text-base">🇮🇳</span>, text: "All 36 States" },
           ].map((b, i) => (
             <div key={i} className="flex items-center gap-2 font-medium">

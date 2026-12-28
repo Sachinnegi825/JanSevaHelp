@@ -20,6 +20,7 @@ import {
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { IService, FAQ } from "@/lib/types";
+import { cleanHTML } from "@/lib/constants";
 import SimplifyButton from "@/components/SimplifyButton";
 
 export async function generateMetadata({
@@ -190,9 +191,16 @@ export default async function ServiceDetailPage({
               <h2 className="text-xl sm:text-2xl font-black text-slate-900 mb-3 sm:mb-4">
                 Overview (Iske Baare Mein)
               </h2>
-              <div className="whitespace-pre-line leading-relaxed text-sm sm:text-lg">
-                {scheme.description}
-              </div>
+              {/<[a-z][\s\S]*>/i.test(scheme.description) ? (
+                <div
+                  className="prose prose-sm sm:prose lg:prose-lg max-w-none leading-relaxed text-sm sm:text-lg"
+                  dangerouslySetInnerHTML={{ __html: cleanHTML(scheme.description) }}
+                />
+              ) : (
+                <div className="whitespace-pre-line leading-relaxed text-sm sm:text-lg">
+                  {scheme.description}
+                </div>
+              )}
             </section>
           )}
 

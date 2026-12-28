@@ -19,6 +19,7 @@ import {
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { IService, FAQ } from "@/lib/types";
+import { cleanHTML } from "@/lib/constants";
 import SimplifyButton from "@/components/SimplifyButton";
 
 // SEO
@@ -161,14 +162,23 @@ export default async function SchemeDetailPage({
         <div className="prose prose-sm sm:prose lg:prose-lg max-w-none text-slate-700 space-y-8 sm:space-y-10">
 
           {/* OVERVIEW */}
-          <section>
-            <h2 className="text-xl sm:text-2xl font-bold text-slate-900">
-              Overview (Iske Baare Mein)
-            </h2>
-            <div className="whitespace-pre-line leading-relaxed text-sm sm:text-base">
-              {scheme.description}
-            </div>
-          </section>
+          {scheme.description && (
+            <section>
+              <h2 className="text-xl sm:text-2xl font-bold text-slate-900">
+                Overview (Iske Baare Mein)
+              </h2>
+              {/<[a-z][\s\S]*>/i.test(scheme.description) ? (
+                <div
+                  className="prose prose-sm sm:prose lg:prose-lg max-w-none leading-relaxed text-sm sm:text-base"
+                  dangerouslySetInnerHTML={{ __html: cleanHTML(scheme.description) }}
+                />
+              ) : (
+                <div className="whitespace-pre-line leading-relaxed text-sm sm:text-base">
+                  {scheme.description}
+                </div>
+              )}
+            </section>
+          )}
 
           {/* ELIGIBILITY */}
           <Card className="bg-emerald-50 border-emerald-100 shadow-none">

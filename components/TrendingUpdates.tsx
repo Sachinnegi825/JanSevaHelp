@@ -7,6 +7,7 @@ import { IService } from "@/lib/types";
 export default async function TrendingUpdates() {
   const allData = await getAllServices();
 
+
   // Get top 10 for each category
   const schemes = allData.filter((s: IService) => s.type === "scheme").slice(0, 12);
   const services = allData
@@ -44,10 +45,10 @@ export default async function TrendingUpdates() {
                 </li>
               ) : (
                 schemes.map((item: IService, i: number) => (
-                 <li
-  key={item._id}
-  className="group hover:bg-indigo-50 active:bg-indigo-100 active:scale-[0.98] transition-all duration-100"
->
+                  <li
+                    key={item._id}
+                    className="group hover:bg-indigo-50 active:bg-indigo-100 active:scale-[0.98] transition-all duration-100"
+                  >
                     <Link
                       href={`/schemes/${item.slug}`}
                       className="flex items-start gap-2 p-3 sm:p-4"
@@ -95,17 +96,17 @@ export default async function TrendingUpdates() {
                 </li>
               ) : (
                 services.map((item: IService, i: number) => (
-           <li
-  key={item._id}
-  className="group hover:bg-emerald-50 active:bg-emerald-100 active:scale-[0.98] transition-all duration-100"
->
+                  <li
+                    key={item._id}
+                    className="group hover:bg-emerald-50 active:bg-emerald-100 active:scale-[0.98] transition-all duration-100"
+                  >
                     <Link
                       href={`/services/${item.slug}`}
                       className="flex items-start gap-2 p-3 sm:p-4"
                     >
                       <ChevronRight className="h-5 w-5 text-emerald-500 shrink-0 mt-0.5 group-hover:text-emerald-700 transition-colors" />
                       <span className="font-bold text-slate-700 group-hover:text-emerald-700 leading-snug">
-                        {item.name} 
+                        {item.name}
                         {i < 4 && (
                           <span className="ml-2 inline-flex items-center px-1.5 py-0.5 rounded text-[10px] font-black bg-red-600 text-white animate-pulse uppercase tracking-wider">
                             Hot

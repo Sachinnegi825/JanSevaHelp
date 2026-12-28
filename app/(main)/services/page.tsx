@@ -20,13 +20,24 @@ export default async function AllServicesPage({
   const params = await searchParams;
   const page = Number(params.page) || 1;
 
-  const { data: services, totalPages } = await getFilteredServices({
+  let { data: services, totalPages } = await getFilteredServices({
     search: params.q,
     type: "service",
     category: params.category,
     state: params.state,
     page: page,
   });
+
+  if (services.length === 0 && params.category && params.category !== "all") {
+    const fallback = await getFilteredServices({
+      search: params.q,
+      category: params.category,
+      state: params.state,
+      page: page,
+    });
+    services = fallback.data;
+    totalPages = fallback.totalPages;
+  }
 
   return (
     <div className="min-h-screen bg-slate-50">
@@ -72,7 +83,7 @@ export default async function AllServicesPage({
                 </div>
               ) : (
                 services.map((s: IService) => (
-                  <Link key={s._id} href={`/services/${s.slug}`} className="group">
+                  <Link key={s._id} href={`/${s.type === "service" ? "services" : "schemes"}/${s.slug}`} className="group">
                     <article
                       className="relative bg-white rounded-[2rem] border border-slate-200 p-6 hover:shadow-[0_20px_50px_rgba(79,70,229,0.08)] transition-all duration-300 h-full flex flex-col hover:-translate-y-1 hover:border-indigo-100"
                     >

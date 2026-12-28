@@ -99,9 +99,9 @@ export default function AboutPage() {
           </div>
           <div className="p-8 bg-white rounded-3xl border border-slate-200 shadow-sm text-center">
             <ShieldCheck className="w-12 h-12 text-indigo-600 mx-auto mb-4" />
-            <h3 className="text-2xl font-black text-slate-900">500+</h3>
+            <h3 className="text-2xl font-black text-slate-900">50+</h3>
             <p className="text-slate-500 mt-2">
-              Government schemes simplified for easy access.
+              Government schemes &amp; services simplified for easy access.
             </p>
           </div>
         </div>
