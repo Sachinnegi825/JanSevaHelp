@@ -1,6 +1,3 @@
-import DOMPurify from "isomorphic-dompurify";
-
-
 // lib/constants.ts
 
 export const BRAND_COLORS = {
@@ -100,7 +97,11 @@ export const CATEGORIES = [
 export function cleanHTML(html: string) {
   if (!html) return "";
 
-  let cleaned = DOMPurify.sanitize(html);
+  let cleaned = html
+    .replace(/<\s*(script|iframe|object|embed|style)[^>]*>[\s\S]*?<\s*\/\s*\1\s*>/gi, "")
+    .replace(/<\s*(script|iframe|object|embed|style)[^>]*\/?\s*>/gi, "")
+    .replace(/\son\w+\s*=\s*(?:"[^"]*"|'[^']*'|[^\s>]+)/gi, "")
+    .replace(/javascript\s*:/gi, "");
 
   cleaned = cleaned.replace(/(<br\s*\/?>\s*){2,}/g, "<br>");
   cleaned = cleaned.replace(/<p>\s*<\/p>/g, "");
