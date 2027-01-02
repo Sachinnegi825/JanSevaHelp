@@ -67,6 +67,26 @@ export async function getServiceBySlug(slug: string): Promise<IService | null> {
   return mapToIService(service);
 }
 
+// 3b. GET RELATED (uses cached getAllServices to avoid extra DB round-trips)
+export async function getRelatedServices(
+  category: string,
+  excludeSlug: string,
+  limit = 6
+): Promise<IService[]> {
+  const all = await getAllServices();
+  const normalized = category.trim().toLowerCase();
+  const sameCategory = all.filter(
+    (s) => s.slug !== excludeSlug && s.category?.trim().toLowerCase() === normalized
+  );
+  if (sameCategory.length >= limit) {
+    return sameCategory.slice(0, limit);
+  }
+  const others = all.filter(
+    (s) => s.slug !== excludeSlug && s.category?.trim().toLowerCase() !== normalized
+  );
+  return [...sameCategory, ...others].slice(0, limit);
+}
+
 // 4. ELIGIBILITY ENGINE
 export async function checkEligibility(profile: { age: number; income: number }): Promise<IService[]> {
   await connectToDatabase();

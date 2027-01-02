@@ -55,8 +55,10 @@ export default function PrivacyPolicyPage() {
 
           <h3 className="mt-4 font-bold text-slate-900">Contact</h3>
           <p>
-            For any privacy-related questions, reach out to us at
-            support@jansevahelp.com.
+            For any privacy-related questions, reach out to us at{" "}
+            <a href="mailto:coderx873@gmail.com" className="text-indigo-600 font-semibold hover:underline">
+              coderx873@gmail.com
+            </a>.
           </p>
         </div>
       </div>

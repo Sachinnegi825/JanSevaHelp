@@ -149,16 +149,28 @@ export default function Header() {
               )}
             </nav>
 
-            {/* MOBILE BUTTON */}
-            <button
-              onClick={() => setIsOpen(!isOpen)}
-              className="cursor-pointer md:hidden text-slate-700 p-2 rounded-xl hover:bg-slate-100 transition-colors"
-              aria-label={isOpen ? "Close menu" : "Open menu"}
-            >
-              <div className={`transition-transform duration-300 ${isOpen ? "rotate-90" : "rotate-0"}`}>
-                {isOpen ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
-              </div>
-            </button>
+            {/* MOBILE CONTROLS */}
+            <div className="md:hidden flex items-center gap-2">
+              {langToggleHref && (
+                <Link
+                  href={langToggleHref}
+                  className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-full text-xs font-bold border border-indigo-200 bg-indigo-50 text-indigo-700"
+                  aria-label={isHindiRoute ? "Switch to English" : "Switch to Hindi"}
+                >
+                  <Languages className="h-3.5 w-3.5" />
+                  <span>{isHindiRoute ? "EN" : "हिं"}</span>
+                </Link>
+              )}
+              <button
+                onClick={() => setIsOpen(!isOpen)}
+                className="cursor-pointer text-slate-700 p-2 rounded-xl hover:bg-slate-100 transition-colors"
+                aria-label={isOpen ? "Close menu" : "Open menu"}
+              >
+                <div className={`transition-transform duration-300 ${isOpen ? "rotate-90" : "rotate-0"}`}>
+                  {isOpen ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
+                </div>
+              </button>
+            </div>
           </div>
         </div>
 

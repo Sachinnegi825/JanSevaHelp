@@ -59,7 +59,7 @@ export default function HeroSection({ lang = "en" }: { lang?: "en" | "hi" }) {
         </div>
 
         {/* Trust badges */}
-        <div className="flex flex-wrap items-center justify-center gap-6 text-sm text-slate-500">
+        <div className="flex flex-wrap items-center justify-center gap-6 text-sm text-slate-300">
           {[
             { icon: <Shield className="h-4 w-4 text-emerald-500" />, text: isHi ? "सत्यापित जानकारी" : "Verified Information" },
             { icon: <Zap className="h-4 w-4 text-yellow-500" />, text: isHi ? "50+ योजनाएं व सेवाएं" : "50+ Schemes & Services" },

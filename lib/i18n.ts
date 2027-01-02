@@ -49,6 +49,7 @@ export const DETAIL_LABELS = {
     lastUpdated: "Last Updated",
     introduced: "Introduced",
     switchToLabel: "हिंदी में पढ़ें",
+    relatedTitle: "Related Schemes & Services",
   },
   hi: {
     overview: "योजना का विवरण (Overview)",
@@ -60,5 +61,6 @@ export const DETAIL_LABELS = {
     lastUpdated: "अंतिम अपडेट",
     introduced: "शुरुआत",
     switchToLabel: "Read in English",
+    relatedTitle: "संबंधित योजनाएं और सेवाएं",
   },
 } as const;

@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { getServiceBySlug } from "@/app/actions/serviceActions";
+import { getServiceBySlug, getRelatedServices } from "@/app/actions/serviceActions";
 import { Badge } from "@/components/ui/badge";
 import { Card, CardContent } from "@/components/ui/card";
 import {
@@ -24,6 +24,7 @@ import { FAQ } from "@/lib/types";
 import { cleanHTML } from "@/lib/constants";
 import { DETAIL_LABELS, getLocalizedService, Lang } from "@/lib/i18n";
 import SimplifyButton from "@/components/SimplifyButton";
+import RelatedItems from "@/components/detail/RelatedItems";
 
 export async function buildSchemeMetadata(slug: string, lang: Lang): Promise<Metadata> {
   const scheme = await getServiceBySlug(slug);
@@ -99,6 +100,8 @@ export default async function SchemeDetailView({
 }) {
   const scheme = await getServiceBySlug(slug);
   if (!scheme) notFound();
+
+  const relatedItems = await getRelatedServices(scheme.category, slug, 6);
 
   const content = getLocalizedService(scheme, lang);
   const labels = DETAIL_LABELS[lang];
@@ -245,6 +248,9 @@ export default async function SchemeDetailView({
           <img
             src={scheme.imageUrl}
             alt={content.name}
+            width={1200}
+            height={630}
+            decoding="async"
             className="w-full h-48 sm:h-64 md:h-96 object-cover rounded-2xl sm:rounded-3xl shadow-md mb-8 sm:mb-10"
           />
         )}
@@ -366,6 +372,8 @@ export default async function SchemeDetailView({
               </Button>
             </a>
           </div>
+
+          <RelatedItems items={relatedItems} lang={lang} />
         </div>
       </div>
     </>

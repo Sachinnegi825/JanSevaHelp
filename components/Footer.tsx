@@ -29,10 +29,12 @@ function LogoMark() {
 const links = {
   product: [
     { name: "Home", href: "/" },
+    { name: "हिंदी (Hindi)", href: "/hi" },
     { name: "All Schemes", href: "/schemes" },
     { name: "All Services", href: "/services" },
     { name: "Check Eligibility (AI)", href: "/check-eligibility" },
     { name: "About Us", href: "/about" },
+    { name: "Contact Us", href: "/contact" },
   ],
   legal: [
     { name: "Privacy Policy", href: "/privacy-policy" },
@@ -58,13 +60,13 @@ export default function Footer() {
                 JanSeva<span className="text-indigo-400">Help</span>
               </span>
             </Link>
-            <p className="text-slate-500 leading-relaxed mb-6 max-w-xs text-sm">
+            <p className="text-slate-400 leading-relaxed mb-6 max-w-xs text-sm">
               India&apos;s most trusted platform for discovering government schemes,
               understanding benefits, and applying with confidence.
             </p>
 
             {/* Hindi tagline */}
-            <p className="text-xs text-slate-600 font-medium mb-6 tracking-wider">
+            <p className="text-xs text-slate-400 font-medium mb-6 tracking-wider">
               सरकारी योजनाएं · सरल भाषा में · 100% मुफ़्त
             </p>
 
@@ -81,7 +83,7 @@ export default function Footer() {
               ))}
             </div>
 
-            <div className="flex items-center gap-2 text-xs text-slate-600">
+            <div className="flex items-center gap-2 text-xs text-slate-400">
               <span className="flex h-1.5 w-1.5 rounded-full bg-emerald-500" />
               All systems operational · Updated 2026
             </div>
@@ -122,21 +124,25 @@ export default function Footer() {
           <div>
             <h3 className="text-xs font-extrabold text-slate-300 tracking-widest uppercase mb-5">Contact</h3>
             <div className="space-y-3">
-              <Link href="mailto:support@jansevahelp.com"
+              <Link href="mailto:coderx873@gmail.com"
                 className="cursor-pointer flex items-center gap-2 text-sm text-slate-500 hover:text-indigo-400 transition-colors">
                 <Mail className="h-4 w-4 shrink-0" />
-                support@jansevahelp.com
+                coderx873@gmail.com
+              </Link>
+              <Link href="/contact"
+                className="cursor-pointer inline-block text-sm font-semibold text-indigo-400 hover:text-indigo-300 transition-colors">
+                Open Contact Form →
               </Link>
               <div className="mt-6 p-4 rounded-2xl bg-indigo-600/10 border border-indigo-500/20">
-                <p className="text-xs text-indigo-400 font-semibold mb-1">Try Disha AI 🪔</p>
-                <p className="text-xs text-slate-600">Ask any question about government schemes in Hindi or English.</p>
+                <p className="text-xs text-indigo-300 font-semibold mb-1">Try Disha AI 🪔</p>
+                <p className="text-xs text-slate-400">Ask any question about government schemes in Hindi or English.</p>
               </div>
             </div>
           </div>
         </div>
 
         {/* Bottom bar */}
-        <div className="pt-6 border-t border-slate-800/60 flex flex-col md:flex-row items-center justify-between gap-3 text-xs text-slate-600">
+        <div className="pt-6 border-t border-slate-800/60 flex flex-col md:flex-row items-center justify-between gap-3 text-xs text-slate-400">
           <p>© {new Date().getFullYear()} JanSevaHelp. All rights reserved.</p>
           <p className="text-center">Not affiliated with the Government of India. For informational purposes only.</p>
         </div>

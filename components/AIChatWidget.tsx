@@ -1,8 +1,40 @@
 "use client";
 
 import { useState, useRef, useEffect } from "react";
-import { Bot, X, Send, Loader2, MessageSquare, Sparkles, ExternalLink } from "lucide-react";
+import { X, Send, Loader2, Sparkles, ExternalLink } from "lucide-react";
 import Link from "next/link";
+
+function DishaGuideIcon({ className = "w-6 h-6" }: { className?: string }) {
+  return (
+    <svg
+      viewBox="0 0 32 32"
+      fill="none"
+      xmlns="http://www.w3.org/2000/svg"
+      className={className}
+      aria-hidden="true"
+    >
+      {/* Speech bubble outline */}
+      <path
+        d="M16 3C8.82 3 3 8.15 3 14.5C3 17.77 4.55 20.72 7.04 22.8L5.8 27.6C5.67 28.1 6.18 28.53 6.65 28.31L11.78 25.92C13.12 26.29 14.54 26.5 16 26.5C23.18 26.5 29 21.35 29 15C29 8.65 23.18 3 16 3Z"
+        fill="currentColor"
+        fillOpacity="0.16"
+        stroke="currentColor"
+        strokeWidth="1.8"
+        strokeLinejoin="round"
+      />
+      {/* Warm Diya flame */}
+      <path
+        d="M16 8.2C16 8.2 18.6 11.1 18.6 13.1C18.6 14.54 17.44 15.7 16 15.7C14.56 15.7 13.4 14.54 13.4 13.1C13.4 11.1 16 8.2 16 8.2Z"
+        fill="#FBBF24"
+      />
+      {/* Diya bowl */}
+      <path
+        d="M10.8 16.9H21.2C20.55 19.25 18.45 20.8 16 20.8C13.55 20.8 11.45 19.25 10.8 16.9Z"
+        fill="currentColor"
+      />
+    </svg>
+  );
+}
 
 type RelatedService = { name: string; slug: string; type: string };
 
@@ -116,8 +148,8 @@ export default function AIChatWidget() {
           {/* Header */}
           <div className="bg-gradient-to-r from-indigo-600 to-violet-600 p-4 flex items-center justify-between shrink-0">
             <div className="flex items-center gap-3">
-              <div className="bg-white/20 rounded-full p-2">
-                <span className="text-lg">🪔</span>
+              <div className="bg-white/15 rounded-full p-2 text-white">
+                <DishaGuideIcon className="w-6 h-6" />
               </div>
               <div>
                 <p className="font-bold text-white text-sm tracking-wide">Disha <span className="font-normal text-indigo-200 text-xs">(दिशा)</span></p>
@@ -218,10 +250,24 @@ export default function AIChatWidget() {
       {/* Floating Button */}
       <button
         onClick={() => setIsOpen((o) => !o)}
-        className="cursor-pointer fixed bottom-5 right-4 sm:right-6 z-50 w-14 h-14 rounded-full bg-gradient-to-br from-indigo-600 to-violet-600 text-white shadow-xl shadow-indigo-500/40 flex items-center justify-center hover:scale-110 hover:shadow-2xl hover:shadow-indigo-500/50 transition-all duration-300"
-        aria-label="Open JanSeva AI chat"
+        className={`cursor-pointer fixed bottom-5 right-4 sm:right-6 z-50 rounded-full bg-gradient-to-br from-indigo-600 to-violet-600 text-white shadow-xl shadow-indigo-500/40 flex items-center justify-center hover:scale-105 hover:shadow-2xl hover:shadow-indigo-500/50 transition-all duration-300 ${
+          isOpen ? "w-14 h-14" : "h-14 px-4 sm:px-5 gap-2.5"
+        }`}
+        aria-label={isOpen ? "Close JanSeva AI chat" : "Ask Disha AI"}
       >
-        {isOpen ? <X className="h-6 w-6" /> : <MessageSquare className="h-6 w-6" />}
+        {isOpen ? (
+          <X className="h-6 w-6" />
+        ) : (
+          <>
+            <span className="relative flex items-center justify-center">
+              <DishaGuideIcon className="h-7 w-7" />
+              <span className="absolute -top-0.5 -right-0.5 h-2.5 w-2.5 rounded-full bg-emerald-400 ring-2 ring-indigo-600" />
+            </span>
+            <span className="hidden sm:inline font-bold text-sm tracking-wide">
+              Ask Disha
+            </span>
+          </>
+        )}
       </button>
     </>
   );
