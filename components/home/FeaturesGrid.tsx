@@ -4,7 +4,7 @@ export default function FeaturesGrid({ lang = "en" }: { lang?: "en" | "hi" }) {
     { val: "50+", label: isHi ? "योजनाएं और सेवाएं" : "Schemes & Services", color: "from-indigo-500 to-indigo-600", bg: "bg-indigo-50", text: "text-indigo-700" },
     { val: "12", label: isHi ? "मुख्य श्रेणियां" : "Key Categories", color: "from-violet-500 to-violet-600", bg: "bg-violet-50", text: "text-violet-700" },
     { val: "36", label: isHi ? "राज्य व केंद्र शासित प्रदेश" : "States Covered", color: "from-emerald-500 to-emerald-600", bg: "bg-emerald-50", text: "text-emerald-700" },
-    { val: "100%", label: isHi ? "सत्यापित लिंक" : "Verified Links", color: "from-amber-500 to-orange-500", bg: "bg-amber-50", text: "text-amber-700" },
+    { val: "100%", label: isHi ? "सत्यापित लिंक" : "Verified Links", color: "from-amber-500 to-orange-500", bg: "bg-amber-50", text: "text-amber-800" },
   ];
 
   return (
@@ -19,7 +19,7 @@ export default function FeaturesGrid({ lang = "en" }: { lang?: "en" | "hi" }) {
               <div className={`text-3xl md:text-4xl font-black ${item.text} mb-2`}>
                 {item.val}
               </div>
-              <div className={`text-xs font-bold uppercase tracking-widest ${item.text} opacity-70`}>
+              <div className={`text-xs font-bold uppercase tracking-widest ${item.text}`}>
                 {item.label}
               </div>
             </div>

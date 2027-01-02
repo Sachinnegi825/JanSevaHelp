@@ -109,7 +109,7 @@ export default function Header() {
                 <span className={`font-black tracking-tight transition-all duration-300 ${scrolled ? "text-base sm:text-lg" : "text-lg sm:text-xl"} text-slate-900`}>
                   JanSeva<span className="text-transparent bg-clip-text bg-gradient-to-r from-indigo-600 to-violet-600">Help</span>
                 </span>
-                <span className={`text-[9px] font-semibold text-slate-400 tracking-widest uppercase transition-all duration-300 ${scrolled ? "opacity-0 -mt-1 h-0 overflow-hidden" : "opacity-100"}`}>
+                <span className={`text-[9px] font-semibold text-slate-600 tracking-widest uppercase transition-all duration-300 ${scrolled ? "opacity-0 -mt-1 h-0 overflow-hidden" : "opacity-100"}`}>
                   सरकारी सेवाएं · सरल भाषा में
                 </span>
               </div>

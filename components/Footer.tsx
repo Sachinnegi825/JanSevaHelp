@@ -73,11 +73,11 @@ export default function Footer() {
             {/* Socials */}
             <div className="flex gap-3 mb-6">
               {[
-                { href: "https://www.instagram.com/jansevahelp_/", icon: <Instagram className="h-4 w-4" />, color: "hover:border-pink-500/50 hover:text-pink-400 hover:bg-pink-500/10" },
-                { href: "https://www.youtube.com/channel/UC7CxbxRBvK-I3HX_FEPt1gg", icon: <Youtube className="h-4 w-4" />, color: "hover:border-red-500/50 hover:text-red-400 hover:bg-red-500/10" },
+                { href: "https://www.instagram.com/jansevahelp_/", label: "JanSevaHelp on Instagram", icon: <Instagram className="h-4 w-4" />, color: "hover:border-pink-500/50 hover:text-pink-400 hover:bg-pink-500/10" },
+                { href: "https://www.youtube.com/channel/UC7CxbxRBvK-I3HX_FEPt1gg", label: "JanSevaHelp on YouTube", icon: <Youtube className="h-4 w-4" />, color: "hover:border-red-500/50 hover:text-red-400 hover:bg-red-500/10" },
               ].map((s, i) => (
-                <Link key={i} href={s.href} target="_blank" rel="noopener noreferrer"
-                  className={`cursor-pointer p-2.5 rounded-xl border border-slate-800 text-slate-500 transition-all duration-200 ${s.color}`}>
+                <Link key={i} href={s.href} target="_blank" rel="noopener noreferrer" aria-label={s.label}
+                  className={`cursor-pointer p-2.5 rounded-xl border border-slate-800 text-slate-400 transition-all duration-200 ${s.color}`}>
                   {s.icon}
                 </Link>
               ))}
